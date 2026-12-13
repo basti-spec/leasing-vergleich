@@ -1,0 +1,6 @@
+{
+  "name": "Leasingklar – Gesamtkosten-Leasingvergleich",
+  "description": "Präziser Gesamtkosten-Vergleich für 2 bis 6 Leasingangebote inklusive Überführung, Mehrkilometern, Versicherung und Rückgabe.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

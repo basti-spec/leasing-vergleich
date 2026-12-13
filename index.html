@@ -1,0 +1,4602 @@
+<!doctype html>
+<html lang="de" data-theme="auto">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Leasingklar – Gesamtkosten-Leasingvergleich</title>
+  <meta name="description" content="Präziser Gesamtkosten-Vergleich für 2 bis 6 Leasingangebote inklusive Überführung, Mehrkilometern, Versicherung und Rückgabe." />
+  <meta property="og:title" content="Leasingklar – Gesamtkosten-Leasingvergleich" />
+  <meta property="og:description" content="Präziser Gesamtkosten-Vergleich für 2 bis 6 Leasingangebote inklusive Überführung, Mehrkilometern, Versicherung und Rückgabe." />
+  <meta property="og:type" content="website" />
+  <meta name="twitter:card" content="summary_large_image" />
+
+  <!-- PWA Meta Tags -->
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="Leasingklar" />
+  <meta name="theme-color" content="#F5F5F7" media="(prefers-color-scheme: light)" />
+  <meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)" />
+  <link id="appleTouchIconLink" rel="apple-touch-icon" sizes="180x180" href="" />
+  <link id="appIconLink" rel="icon" type="image/png" href="" />
+  <link id="manifestLink" rel="manifest" href="" />
+
+  <style>
+    /* ==========================================================================
+       1. DESIGN TOKENS (Apple Wallet / Apple Aktien / Things 3)
+       ========================================================================== */
+    :root {
+      /* Typography (Max 5 Sizes, Base 17px, never < 12px) */
+      --font-sans: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", system-ui, sans-serif;
+      --fs-xs: 12px;
+      --fs-sm: 14px;
+      --fs-base: 17px;
+      --fs-lg: 22px;
+      --fs-xl: 32px;
+
+      /* Radii */
+      --r-sm: 8px;
+      --r-md: 12px;
+      --r-lg: 18px;
+
+      /* Spacing */
+      --sp-1: 4px;
+      --sp-2: 8px;
+      --sp-3: 12px;
+      --sp-4: 16px;
+      --sp-5: 24px;
+      --sp-6: 32px;
+      --sp-7: 48px;
+
+      /* Motion */
+      --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+      --ease-calm: cubic-bezier(0.2, 0, 0, 1);
+      --dur-fast: 160ms;
+      --dur-med: 280ms;
+      --dur-slow: 460ms;
+
+      /* Light Surfaces & Colors (1 Accent: gedämpftes Grün) */
+      --bg-canvas: #F5F5F7;
+      --bg-surface: #FFFFFF;
+      --bg-subtle: #ECECEF;
+      --bg-hover: #E5E5EA;
+      --bg-header: rgba(245, 245, 247, 0.78);
+      --bg-sheet: rgba(255, 255, 255, 0.92);
+      --bg-backdrop: rgba(0, 0, 0, 0.36);
+
+      --text-primary: #1D1D1F;
+      --text-secondary: #48484A;
+      --text-tertiary: #636366;
+
+      --border-hairline: rgba(0, 0, 0, 0.09);
+      --border-strong: rgba(0, 0, 0, 0.18);
+
+      --accent: #1B7A4E;
+      --accent-hover: #15633F;
+      --accent-fg: #FFFFFF;
+      --accent-soft: rgba(27, 122, 78, 0.10);
+
+      /* Semantic Status Signals (paired with text/icon) */
+      --status-ok: #1B7A4E;
+      --status-ok-bg: rgba(27, 122, 78, 0.09);
+      --status-warn: #A85506;
+      --status-warn-bg: rgba(168, 85, 6, 0.09);
+      --status-bad: #C42B2B;
+      --status-bad-bg: rgba(196, 43, 43, 0.09);
+
+      /* Chart Palette (neutral tonal steps + accent) */
+      --chart-c1: #1B7A4E;
+      --chart-c2: #3A3A3C;
+      --chart-c3: #6E6E73;
+      --chart-c4: #AEAEB2;
+      --chart-line-1: #1B7A4E;
+      --chart-line-2: #1D1D1F;
+      --chart-line-3: #636366;
+      --chart-line-4: #A85506;
+      --chart-line-5: #4A6B82;
+      --chart-line-6: #8E6C53;
+
+      --shadow-sheet: 0 20px 60px rgba(0, 0, 0, 0.18);
+      --focus-ring: 0 0 0 3px rgba(27, 122, 78, 0.35);
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root[data-theme="auto"] {
+        --bg-canvas: #000000;
+        --bg-surface: #161618;
+        --bg-subtle: #222226;
+        --bg-hover: #2C2C30;
+        --bg-header: rgba(16, 16, 18, 0.78);
+        --bg-sheet: rgba(26, 26, 29, 0.94);
+        --bg-backdrop: rgba(0, 0, 0, 0.64);
+
+        --text-primary: #F5F5F7;
+        --text-secondary: #AEAEB2;
+        --text-tertiary: #8E8E93;
+
+        --border-hairline: rgba(255, 255, 255, 0.11);
+        --border-strong: rgba(255, 255, 255, 0.22);
+
+        --accent: #32C47F;
+        --accent-hover: #44D48F;
+        --accent-fg: #052214;
+        --accent-soft: rgba(50, 196, 127, 0.14);
+
+        --status-ok: #32C47F;
+        --status-ok-bg: rgba(50, 196, 127, 0.13);
+        --status-warn: #F59F00;
+        --status-warn-bg: rgba(245, 159, 0, 0.13);
+        --status-bad: #FF6B6B;
+        --status-bad-bg: rgba(255, 107, 107, 0.14);
+
+        --chart-c1: #32C47F;
+        --chart-c2: #D1D1D6;
+        --chart-c3: #8E8E93;
+        --chart-c4: #48484A;
+        --chart-line-1: #32C47F;
+        --chart-line-2: #F5F5F7;
+        --chart-line-3: #8E8E93;
+        --chart-line-4: #F59F00;
+        --chart-line-5: #78A5C4;
+        --chart-line-6: #C49B7A;
+
+        --shadow-sheet: 0 24px 72px rgba(0, 0, 0, 0.65);
+        --focus-ring: 0 0 0 3px rgba(50, 196, 127, 0.4);
+      }
+    }
+
+    :root[data-theme="dark"] {
+      --bg-canvas: #000000;
+      --bg-surface: #161618;
+      --bg-subtle: #222226;
+      --bg-hover: #2C2C30;
+      --bg-header: rgba(16, 16, 18, 0.78);
+      --bg-sheet: rgba(26, 26, 29, 0.94);
+      --bg-backdrop: rgba(0, 0, 0, 0.64);
+
+      --text-primary: #F5F5F7;
+      --text-secondary: #AEAEB2;
+      --text-tertiary: #8E8E93;
+
+      --border-hairline: rgba(255, 255, 255, 0.11);
+      --border-strong: rgba(255, 255, 255, 0.22);
+
+      --accent: #32C47F;
+      --accent-hover: #44D48F;
+      --accent-fg: #052214;
+      --accent-soft: rgba(50, 196, 127, 0.14);
+
+      --status-ok: #32C47F;
+      --status-ok-bg: rgba(50, 196, 127, 0.13);
+      --status-warn: #F59F00;
+      --status-warn-bg: rgba(245, 159, 0, 0.13);
+      --status-bad: #FF6B6B;
+      --status-bad-bg: rgba(255, 107, 107, 0.14);
+
+      --chart-c1: #32C47F;
+      --chart-c2: #D1D1D6;
+      --chart-c3: #8E8E93;
+      --chart-c4: #48484A;
+      --chart-line-1: #32C47F;
+      --chart-line-2: #F5F5F7;
+      --chart-line-3: #8E8E93;
+      --chart-line-4: #F59F00;
+      --chart-line-5: #78A5C4;
+      --chart-line-6: #C49B7A;
+
+      --shadow-sheet: 0 24px 72px rgba(0, 0, 0, 0.65);
+      --focus-ring: 0 0 0 3px rgba(50, 196, 127, 0.4);
+    }
+
+    /* ==========================================================================
+       2. BASE & RESET
+       ========================================================================== */
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      font-size: 17px;
+      -webkit-text-size-adjust: 100%;
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      font-family: var(--font-sans);
+      font-size: var(--fs-base);
+      line-height: 1.47;
+      color: var(--text-primary);
+      background-color: var(--bg-canvas);
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      padding-bottom: env(safe-area-inset-bottom);
+      transition: background-color var(--dur-med) var(--ease-calm), color var(--dur-med) var(--ease-calm);
+    }
+
+    .num {
+      font-variant-numeric: tabular-nums;
+      font-feature-settings: "tnum" 1;
+    }
+
+    h1, h2, h3, h4, p {
+      margin: 0;
+    }
+
+    button, input, select, textarea {
+      font: inherit;
+      color: inherit;
+    }
+
+    button {
+      background: none;
+      border: none;
+      cursor: pointer;
+      padding: 0;
+    }
+
+    :focus-visible {
+      outline: none;
+      box-shadow: var(--focus-ring);
+    }
+
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+      border: 0;
+    }
+
+    .icon {
+      width: 18px;
+      height: 18px;
+      stroke: currentColor;
+      fill: none;
+      stroke-width: 1.75;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      flex-shrink: 0;
+    }
+
+    .icon-sm {
+      width: 15px;
+      height: 15px;
+    }
+
+    .icon-lg {
+      width: 24px;
+      height: 24px;
+    }
+
+    /* ==========================================================================
+       3. TOP BAR (Backdrop-Blur only on Header & Sheets)
+       ========================================================================== */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: var(--bg-header);
+      -webkit-backdrop-filter: saturate(180%) blur(20px);
+      backdrop-filter: saturate(180%) blur(20px);
+      border-bottom: 1px solid var(--border-hairline);
+      padding-top: env(safe-area-inset-top);
+    }
+
+    .topbar-inner {
+      max-width: 1320px;
+      margin: 0 auto;
+      padding: var(--sp-2) max(var(--sp-4), env(safe-area-inset-left)) var(--sp-2) max(var(--sp-4), env(safe-area-inset-right));
+      min-height: 56px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--sp-5);
+    }
+
+    .brand {
+      font-size: var(--fs-base);
+      font-weight: 600;
+      letter-spacing: -0.02em;
+      color: var(--text-primary);
+      text-decoration: none;
+      white-space: nowrap;
+      flex-shrink: 0;
+      min-height: 44px;
+      display: inline-flex;
+      align-items: center;
+      gap: var(--sp-2);
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: var(--sp-5);
+      overflow-x: auto;
+      scrollbar-width: none;
+    }
+    .nav-links::-webkit-scrollbar { display: none; }
+
+    .nav-link {
+      font-size: var(--fs-sm);
+      font-weight: 500;
+      color: var(--text-secondary);
+      white-space: nowrap;
+      flex-shrink: 0;
+      min-height: 44px;
+      padding: 0 var(--sp-1);
+      display: inline-flex;
+      align-items: center;
+      border-bottom: 2px solid transparent;
+      transition: color var(--dur-fast) var(--ease-calm), border-color var(--dur-fast) var(--ease-calm);
+    }
+
+    .nav-link:hover {
+      color: var(--text-primary);
+    }
+
+    .topbar-actions {
+      display: flex;
+      align-items: center;
+      gap: var(--sp-2);
+      flex-shrink: 0;
+    }
+
+    @media (max-width: 820px) {
+      .nav-links {
+        display: none;
+      }
+    }
+
+    /* ==========================================================================
+       4. BUTTONS & INTERACTIVE CONTROLS (Min 44px touch targets)
+       ========================================================================== */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--sp-2);
+      min-height: 44px;
+      padding: 0 var(--sp-4);
+      border-radius: var(--r-sm);
+      font-size: var(--fs-sm);
+      font-weight: 500;
+      white-space: nowrap;
+      flex-shrink: 0;
+      transition: background-color var(--dur-fast) var(--ease-calm), color var(--dur-fast) var(--ease-calm), transform var(--dur-fast) var(--ease-calm), border-color var(--dur-fast) var(--ease-calm);
+    }
+
+    .btn:active {
+      transform: scale(0.98);
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      color: var(--accent-fg);
+    }
+    .btn-primary:hover {
+      background: var(--accent-hover);
+    }
+
+    .btn-secondary {
+      background: var(--bg-subtle);
+      color: var(--text-primary);
+    }
+    .btn-secondary:hover {
+      background: var(--bg-hover);
+    }
+
+    .btn-ghost {
+      background: transparent;
+      color: var(--text-secondary);
+      border: 1px solid var(--border-hairline);
+    }
+    .btn-ghost:hover {
+      background: var(--bg-subtle);
+      color: var(--text-primary);
+    }
+
+    .btn-icon {
+      width: 44px;
+      padding: 0;
+    }
+
+    .btn-danger-text {
+      color: var(--status-bad);
+    }
+    .btn-danger-text:hover {
+      background: var(--status-bad-bg);
+    }
+
+    /* Segmented Control */
+    .segmented {
+      display: inline-flex;
+      background: var(--bg-subtle);
+      padding: 3px;
+      border-radius: var(--r-sm);
+      gap: 2px;
+      max-width: 100%;
+      overflow-x: auto;
+    }
+
+    .seg-btn {
+      min-height: 38px;
+      padding: 0 var(--sp-3);
+      border-radius: 6px;
+      font-size: var(--fs-sm);
+      font-weight: 500;
+      color: var(--text-secondary);
+      white-space: nowrap;
+      flex-shrink: 0;
+      transition: background-color var(--dur-fast) var(--ease-calm), color var(--dur-fast) var(--ease-calm);
+    }
+
+    .seg-btn[aria-pressed="true"],
+    .seg-btn.active {
+      background: var(--bg-surface);
+      color: var(--text-primary);
+      box-shadow: 0 1px 2px rgba(0, 0, 0, 0.08);
+    }
+
+    /* ==========================================================================
+       5. PAGE CONTAINER & LAYOUT
+       ========================================================================== */
+    .container {
+      max-width: 1320px;
+      margin: 0 auto;
+      padding: var(--sp-5) max(var(--sp-4), env(safe-area-inset-left)) var(--sp-7) max(var(--sp-4), env(safe-area-inset-right));
+    }
+
+    @media (min-width: 900px) {
+      .container {
+        padding-left: var(--sp-6);
+        padding-right: var(--sp-6);
+      }
+    }
+
+    .section {
+      margin-top: var(--sp-6);
+    }
+
+    .section-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: var(--sp-3);
+      margin-bottom: var(--sp-4);
+    }
+
+    .section-title {
+      font-size: var(--fs-lg);
+      font-weight: 600;
+      letter-spacing: -0.02em;
+      color: var(--text-primary);
+    }
+
+    .section-subtitle {
+      font-size: var(--fs-sm);
+      color: var(--text-tertiary);
+    }
+
+    .surface {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-hairline);
+      border-radius: var(--r-md);
+    }
+
+    /* PWA One-time Install Banner */
+    .pwa-hint {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--sp-3);
+      padding: var(--sp-2) var(--sp-4);
+      margin-bottom: var(--sp-4);
+      background: var(--bg-surface);
+      border: 1px solid var(--border-hairline);
+      border-radius: var(--r-md);
+      font-size: var(--fs-sm);
+      color: var(--text-secondary);
+      animation: springIn var(--dur-med) var(--ease-spring);
+    }
+
+    /* ==========================================================================
+       6. START SCREEN (Empty State — ruhig, klar, ohne Marketingphrasen)
+       ========================================================================== */
+    .empty-state {
+      max-width: 680px;
+      margin: var(--sp-7) auto;
+      padding: var(--sp-6) var(--sp-5);
+      background: var(--bg-surface);
+      border: 1px solid var(--border-hairline);
+      border-radius: var(--r-lg);
+      animation: springIn var(--dur-slow) var(--ease-spring);
+    }
+
+    .empty-title {
+      font-size: var(--fs-xl);
+      font-weight: 600;
+      letter-spacing: -0.025em;
+      line-height: 1.18;
+      text-wrap: balance;
+      margin-bottom: var(--sp-3);
+    }
+
+    .empty-desc {
+      font-size: var(--fs-base);
+      color: var(--text-secondary);
+      line-height: 1.5;
+      margin-bottom: var(--sp-5);
+      max-width: 56ch;
+    }
+
+    .empty-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--sp-3);
+    }
+
+    /* ==========================================================================
+       7. ERGEBNIS-LEISTE (Summary Bar)
+       ========================================================================== */
+    .summary-bar {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-hairline);
+      border-radius: var(--r-md);
+      padding: var(--sp-5);
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: var(--sp-5);
+      align-items: center;
+    }
+
+    @media (max-width: 900px) {
+      .summary-bar {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .summary-kicker {
+      font-size: var(--fs-xs);
+      font-weight: 600;
+      color: var(--accent);
+      letter-spacing: 0.01em;
+      margin-bottom: var(--sp-1);
+    }
+
+    .summary-headline {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      gap: var(--sp-3);
+    }
+
+    .summary-total {
+      font-size: var(--fs-xl);
+      font-weight: 600;
+      letter-spacing: -0.03em;
+      line-height: 1.1;
+    }
+
+    .summary-offer-name {
+      font-size: var(--fs-lg);
+      font-weight: 600;
+      letter-spacing: -0.015em;
+    }
+
+    .summary-meta {
+      margin-top: var(--sp-2);
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--sp-2) var(--sp-4);
+      font-size: var(--fs-sm);
+      color: var(--text-secondary);
+    }
+
+    .summary-diff {
+      color: var(--status-ok);
+      font-weight: 500;
+    }
+
+    .summary-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--sp-2);
+    }
+
+    /* ==========================================================================
+       8. WARN-HINWEISE (Clean hairline banners, no thick left bar)
+       ========================================================================== */
+    .alerts-stack {
+      display: flex;
+      flex-direction: column;
+      gap: var(--sp-2);
+      margin-top: var(--sp-4);
+    }
+
+    .alert-item {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: var(--sp-3);
+      padding: var(--sp-3) var(--sp-4);
+      border-radius: var(--r-md);
+      border: 1px solid var(--border-hairline);
+      background: var(--bg-surface);
+      font-size: var(--fs-sm);
+    }
+
+    .alert-item.warn {
+      background: var(--status-warn-bg);
+      border-color: rgba(168, 85, 6, 0.22);
+    }
+
+    .alert-item.bad {
+      background: var(--status-bad-bg);
+      border-color: rgba(196, 43, 43, 0.24);
+    }
+
+    .alert-lead {
+      display: flex;
+      align-items: flex-start;
+      gap: var(--sp-3);
+    }
+
+    .alert-icon {
+      margin-top: 2px;
+    }
+
+    .alert-item.warn .alert-icon { color: var(--status-warn); }
+    .alert-item.bad .alert-icon { color: var(--status-bad); }
+
+    .alert-title {
+      font-weight: 600;
+      color: var(--text-primary);
+    }
+
+    .alert-text {
+      color: var(--text-secondary);
+      margin-top: 2px;
+    }
+
+    /* ==========================================================================
+       9. WAS WÄRE, WENN (Interactive Sliders)
+       ========================================================================== */
+    .whatif-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: var(--sp-4);
+      padding: var(--sp-4) var(--sp-5);
+    }
+
+    .whatif-control {
+      display: flex;
+      flex-direction: column;
+      gap: var(--sp-2);
+    }
+
+    .whatif-label-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: var(--sp-2);
+      font-size: var(--fs-sm);
+    }
+
+    .whatif-label {
+      color: var(--text-secondary);
+      font-weight: 500;
+    }
+
+    .whatif-val {
+      font-weight: 600;
+      color: var(--text-primary);
+    }
+
+    input[type="range"] {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 100%;
+      height: 44px;
+      background: transparent;
+      cursor: pointer;
+      margin: 0;
+    }
+
+    input[type="range"]::-webkit-slider-runnable-track {
+      height: 4px;
+      border-radius: 2px;
+      background: var(--border-strong);
+    }
+
+    input[type="range"]::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      background: var(--bg-surface);
+      border: 2px solid var(--accent);
+      margin-top: -9px;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.2);
+      transition: transform var(--dur-fast) var(--ease-calm);
+    }
+
+    input[type="range"]::-webkit-slider-thumb:hover {
+      transform: scale(1.1);
+    }
+
+    input[type="range"]::-moz-range-track {
+      height: 4px;
+      border-radius: 2px;
+      background: var(--border-strong);
+    }
+
+    input[type="range"]::-moz-range-thumb {
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      background: var(--bg-surface);
+      border: 2px solid var(--accent);
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.2);
+    }
+
+    /* ==========================================================================
+       10. VERGLEICHSTABELLE (Collapsible Cost Blocks + Info Buttons)
+       ========================================================================== */
+    .table-wrap {
+      overflow-x: auto;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-hairline);
+      border-radius: var(--r-md);
+      -webkit-overflow-scrolling: touch;
+    }
+
+    table.compare-table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 680px;
+    }
+
+    .compare-table th,
+    .compare-table td {
+      padding: var(--sp-3) var(--sp-4);
+      border-bottom: 1px solid var(--border-hairline);
+      vertical-align: middle;
+      text-align: right;
+      font-size: var(--fs-sm);
+    }
+
+    .compare-table th:first-child,
+    .compare-table td:first-child {
+      position: sticky;
+      left: 0;
+      z-index: 2;
+      background: var(--bg-surface);
+      text-align: left;
+      min-width: 240px;
+      max-width: 300px;
+      border-right: 1px solid var(--border-hairline);
+    }
+
+    .compare-table thead th {
+      vertical-align: top;
+      padding: var(--sp-4);
+      background: var(--bg-surface);
+      border-bottom: 1px solid var(--border-strong);
+    }
+
+    .compare-table thead th:first-child {
+      z-index: 3;
+      vertical-align: bottom;
+      font-weight: 600;
+      color: var(--text-tertiary);
+    }
+
+    .offer-col-head {
+      min-width: 195px;
+    }
+
+    .offer-col-head.is-winner {
+      background: var(--accent-soft);
+    }
+
+    .offer-head-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--sp-2);
+      margin-bottom: var(--sp-1);
+    }
+
+    .offer-rank {
+      font-size: var(--fs-xs);
+      font-weight: 600;
+      color: var(--accent);
+    }
+
+    .offer-rank.muted {
+      color: var(--text-tertiary);
+    }
+
+    .offer-name {
+      font-size: var(--fs-base);
+      font-weight: 600;
+      color: var(--text-primary);
+      text-align: left;
+      line-height: 1.25;
+      word-break: break-word;
+    }
+
+    .offer-car {
+      font-size: var(--fs-xs);
+      color: var(--text-secondary);
+      text-align: left;
+      margin-top: 2px;
+    }
+
+    .offer-status-line {
+      margin-top: var(--sp-2);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: var(--fs-xs);
+      text-align: left;
+    }
+
+    .offer-col-actions {
+      margin-top: var(--sp-2);
+      display: flex;
+      align-items: center;
+      gap: var(--sp-1);
+    }
+
+    .mini-btn {
+      min-height: 36px;
+      min-width: 36px;
+      padding: 0 var(--sp-2);
+      border-radius: 6px;
+      font-size: var(--fs-xs);
+      font-weight: 500;
+      color: var(--text-secondary);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      transition: background-color var(--dur-fast) var(--ease-calm), color var(--dur-fast) var(--ease-calm);
+    }
+
+    .mini-btn:hover {
+      background: var(--bg-subtle);
+      color: var(--text-primary);
+    }
+
+    /* Group Header Row */
+    .group-row td {
+      background: var(--bg-subtle);
+      font-weight: 600;
+      color: var(--text-primary);
+      padding-top: var(--sp-2);
+      padding-bottom: var(--sp-2);
+    }
+
+    .group-row td:first-child {
+      background: var(--bg-subtle);
+    }
+
+    .group-toggle {
+      width: 100%;
+      min-height: 44px;
+      display: flex;
+      align-items: center;
+      gap: var(--sp-2);
+      text-align: left;
+      font-weight: 600;
+      font-size: var(--fs-sm);
+    }
+
+    .chevron {
+      transition: transform var(--dur-med) var(--ease-calm);
+    }
+
+    .group-toggle[aria-expanded="false"] .chevron {
+      transform: rotate(-90deg);
+    }
+
+    .row-hidden {
+      display: none;
+    }
+
+    .row-anim {
+      animation: rowReveal var(--dur-med) var(--ease-calm);
+    }
+
+    .label-cell-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--sp-2);
+    }
+
+    .info-trigger {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--text-tertiary);
+      flex-shrink: 0;
+      transition: background-color var(--dur-fast) var(--ease-calm), color var(--dur-fast) var(--ease-calm);
+    }
+
+    .info-trigger:hover {
+      background: var(--bg-subtle);
+      color: var(--text-primary);
+    }
+
+    .cell-btn {
+      display: inline-flex;
+      flex-direction: column;
+      align-items: flex-end;
+      justify-content: center;
+      min-height: 40px;
+      padding: 4px 6px;
+      margin: -4px -6px;
+      border-radius: 6px;
+      transition: background-color var(--dur-fast) var(--ease-calm);
+    }
+
+    .cell-btn:hover {
+      background: var(--bg-subtle);
+    }
+
+    .cell-sub {
+      font-size: var(--fs-xs);
+      color: var(--text-tertiary);
+    }
+
+    .total-row td {
+      font-size: var(--fs-base);
+      font-weight: 600;
+      border-bottom: 1px solid var(--border-strong);
+      background: var(--bg-surface);
+    }
+
+    .subtotal-row td {
+      font-weight: 600;
+      color: var(--text-primary);
+    }
+
+    .status-text-ok { color: var(--status-ok); }
+    .status-text-warn { color: var(--status-warn); }
+    .status-text-bad { color: var(--status-bad); }
+
+    /* ==========================================================================
+       11. CHARTS (Custom SVG — Stacked Bar, Cumulative Line, Km Break-Even)
+       ========================================================================== */
+    .charts-layout {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: var(--sp-4);
+    }
+
+    @media (min-width: 980px) {
+      .charts-layout {
+        grid-template-columns: 1fr 1fr;
+      }
+      .chart-wide {
+        grid-column: 1 / -1;
+      }
+    }
+
+    .chart-panel {
+      padding: var(--sp-5);
+      display: flex;
+      flex-direction: column;
+      gap: var(--sp-4);
+    }
+
+    .chart-head {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: var(--sp-2);
+    }
+
+    .chart-title {
+      font-size: var(--fs-base);
+      font-weight: 600;
+      letter-spacing: -0.01em;
+    }
+
+    .chart-note {
+      font-size: var(--fs-xs);
+      color: var(--text-tertiary);
+    }
+
+    .chart-legend {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--sp-2) var(--sp-4);
+      font-size: var(--fs-xs);
+      color: var(--text-secondary);
+    }
+
+    .legend-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .legend-swatch {
+      width: 10px;
+      height: 10px;
+      border-radius: 2px;
+      flex-shrink: 0;
+    }
+
+    .svg-wrap {
+      position: relative;
+      width: 100%;
+    }
+
+    .chart-svg {
+      width: 100%;
+      height: auto;
+      display: block;
+      overflow: visible;
+    }
+
+    .bar-anim {
+      transform-origin: left center;
+      animation: barGrow var(--dur-slow) var(--ease-calm) backwards;
+    }
+
+    .chart-tooltip {
+      position: absolute;
+      pointer-events: none;
+      background: var(--bg-sheet);
+      -webkit-backdrop-filter: blur(12px);
+      backdrop-filter: blur(12px);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--r-sm);
+      padding: var(--sp-2) var(--sp-3);
+      font-size: var(--fs-xs);
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.16);
+      z-index: 10;
+      min-width: 170px;
+      opacity: 0;
+      transition: opacity var(--dur-fast) var(--ease-calm);
+    }
+
+    .chart-tooltip.visible {
+      opacity: 1;
+    }
+
+    .breakeven-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--sp-2) var(--sp-4);
+      font-size: var(--fs-sm);
+      color: var(--text-secondary);
+      padding-top: var(--sp-2);
+      border-top: 1px solid var(--border-hairline);
+    }
+
+    /* ==========================================================================
+       12. SHEETS & MODALS (Backdrop-Blur + Spring Entry)
+       ========================================================================== */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 80;
+      background: var(--bg-backdrop);
+      -webkit-backdrop-filter: blur(8px);
+      backdrop-filter: blur(8px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: var(--sp-4);
+      padding-bottom: max(var(--sp-4), env(safe-area-inset-bottom));
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+      animation: fadeIn var(--dur-fast) var(--ease-calm);
+    }
+
+    .modal-sheet {
+      width: 100%;
+      max-width: 720px;
+      max-height: min(90vh, 880px);
+      background: var(--bg-sheet);
+      -webkit-backdrop-filter: saturate(180%) blur(24px);
+      backdrop-filter: saturate(180%) blur(24px);
+      border: 1px solid var(--border-hairline);
+      border-radius: var(--r-lg);
+      box-shadow: var(--shadow-sheet);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      animation: springIn var(--dur-med) var(--ease-spring);
+    }
+
+    .modal-sheet.wide {
+      max-width: 1120px;
+    }
+
+    .modal-head {
+      padding: var(--sp-4) var(--sp-5);
+      border-bottom: 1px solid var(--border-hairline);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--sp-3);
+    }
+
+    .modal-title {
+      font-size: var(--fs-lg);
+      font-weight: 600;
+      letter-spacing: -0.02em;
+    }
+
+    .modal-body {
+      padding: var(--sp-5);
+      overflow-y: auto;
+      flex: 1;
+    }
+
+    .modal-foot {
+      padding: var(--sp-3) var(--sp-5);
+      border-top: 1px solid var(--border-hairline);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: flex-end;
+      gap: var(--sp-2);
+    }
+
+    /* Form Controls (>= 16px on inputs to prevent iOS zoom, >= 44px touch height) */
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: var(--sp-4);
+    }
+
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .field-label {
+      font-size: var(--fs-sm);
+      font-weight: 500;
+      color: var(--text-secondary);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--sp-2);
+    }
+
+    .input,
+    .textarea,
+    .select {
+      width: 100%;
+      min-height: 44px;
+      padding: 10px 12px;
+      font-size: 16px;
+      line-height: 1.35;
+      color: var(--text-primary);
+      background: var(--bg-surface);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--r-sm);
+      transition: border-color var(--dur-fast) var(--ease-calm), box-shadow var(--dur-fast) var(--ease-calm);
+    }
+
+    .input:focus,
+    .textarea:focus,
+    .select:focus {
+      outline: none;
+      border-color: var(--accent);
+      box-shadow: var(--focus-ring);
+    }
+
+    .textarea {
+      min-height: 180px;
+      resize: vertical;
+    }
+
+    .field-hint {
+      font-size: var(--fs-xs);
+      color: var(--text-tertiary);
+    }
+
+    /* Dropzone & Progress Ring */
+    .dropzone {
+      border: 1.5px dashed var(--border-strong);
+      border-radius: var(--r-md);
+      padding: var(--sp-6) var(--sp-4);
+      text-align: center;
+      background: var(--bg-surface);
+      transition: border-color var(--dur-fast) var(--ease-calm), background-color var(--dur-fast) var(--ease-calm);
+      cursor: pointer;
+    }
+
+    .dropzone.dragover {
+      border-color: var(--accent);
+      background: var(--accent-soft);
+    }
+
+    .progress-ring-wrap {
+      display: flex;
+      align-items: center;
+      gap: var(--sp-4);
+      padding: var(--sp-4);
+      border: 1px solid var(--border-hairline);
+      border-radius: var(--r-md);
+      background: var(--bg-surface);
+      margin-top: var(--sp-4);
+    }
+
+    .progress-ring-circle {
+      transition: stroke-dashoffset 220ms var(--ease-calm);
+      transform: rotate(-90deg);
+      transform-origin: 50% 50%;
+    }
+
+    .filename-ellipsis {
+      max-width: 100%;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+      font-weight: 500;
+      font-size: var(--fs-sm);
+    }
+
+    /* ==========================================================================
+       13. PRÜFANSICHT (Split Document + Editable Staggered Fields)
+       ========================================================================== */
+    .review-split {
+      display: grid;
+      grid-template-columns: 1fr 1.2fr;
+      gap: var(--sp-5);
+      align-items: start;
+    }
+
+    @media (max-width: 880px) {
+      .review-split {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .review-doc-pane {
+      background: var(--bg-canvas);
+      border: 1px solid var(--border-hairline);
+      border-radius: var(--r-md);
+      padding: var(--sp-4);
+      max-height: 58vh;
+      overflow-y: auto;
+      font-size: var(--fs-sm);
+      line-height: 1.6;
+      white-space: pre-wrap;
+      word-break: break-word;
+    }
+
+    .review-doc-pane mark {
+      background: var(--accent-soft);
+      color: var(--text-primary);
+      padding: 1px 3px;
+      border-radius: 3px;
+      border-bottom: 1.5px solid var(--accent);
+    }
+
+    .review-doc-pane mark.active-mark {
+      background: var(--accent);
+      color: var(--accent-fg);
+    }
+
+    .review-fields {
+      display: flex;
+      flex-direction: column;
+      gap: var(--sp-3);
+    }
+
+    .review-row {
+      padding: var(--sp-3);
+      background: var(--bg-surface);
+      border: 1px solid var(--border-hairline);
+      border-radius: var(--r-md);
+      display: flex;
+      flex-direction: column;
+      gap: var(--sp-2);
+      animation: staggerIn var(--dur-med) var(--ease-spring) backwards;
+    }
+
+    .review-row-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--sp-2);
+    }
+
+    .review-row-meta {
+      display: flex;
+      align-items: center;
+      gap: var(--sp-2);
+      font-size: var(--fs-xs);
+      color: var(--text-tertiary);
+    }
+
+    .review-row-inputs {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: var(--sp-2);
+      align-items: center;
+    }
+
+    .candidates-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--sp-2);
+      font-size: var(--fs-xs);
+      color: var(--status-warn);
+    }
+
+    .candidate-btn {
+      min-height: 36px;
+      padding: 0 var(--sp-3);
+      border: 1px solid var(--border-strong);
+      border-radius: 6px;
+      font-size: var(--fs-xs);
+      font-weight: 500;
+      color: var(--text-primary);
+      background: var(--bg-subtle);
+    }
+    .candidate-btn:hover {
+      border-color: var(--accent);
+      background: var(--accent-soft);
+    }
+
+    /* Formula Breakdown Table */
+    .formula-box {
+      padding: var(--sp-4);
+      background: var(--bg-canvas);
+      border: 1px solid var(--border-hairline);
+      border-radius: var(--r-md);
+      font-size: var(--fs-sm);
+      margin-bottom: var(--sp-4);
+    }
+
+    .formula-offer-row {
+      padding: var(--sp-3) 0;
+      border-bottom: 1px solid var(--border-hairline);
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+    .formula-offer-row:last-child {
+      border-bottom: none;
+    }
+
+    /* ==========================================================================
+       14. FOOTER & CHECKBOX
+       ========================================================================== */
+    .app-footer {
+      max-width: 1320px;
+      margin: 0 auto;
+      padding: var(--sp-5) max(var(--sp-4), env(safe-area-inset-left)) var(--sp-6) max(var(--sp-4), env(safe-area-inset-right));
+      border-top: 1px solid var(--border-hairline);
+      font-size: var(--fs-xs);
+      color: var(--text-tertiary);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: var(--sp-3);
+    }
+
+    .checkbox-row {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--sp-2);
+      min-height: 44px;
+      cursor: pointer;
+      font-size: var(--fs-sm);
+    }
+
+    .checkbox-row input[type="checkbox"] {
+      width: 20px;
+      height: 20px;
+      accent-color: var(--accent);
+    }
+
+    /* ==========================================================================
+       15. ANIMATIONS & REDUCED MOTION
+       ========================================================================== */
+    @keyframes springIn {
+      from {
+        opacity: 0;
+        transform: translateY(10px) scale(0.98);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+
+    @keyframes staggerIn {
+      from {
+        opacity: 0;
+        transform: translateY(8px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+
+    @keyframes barGrow {
+      from {
+        transform: scaleX(0);
+        opacity: 0.4;
+      }
+      to {
+        transform: scaleX(1);
+        opacity: 1;
+      }
+    }
+
+    @keyframes rowReveal {
+      from {
+        opacity: 0;
+        transform: translateY(-4px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+
+    /* ==========================================================================
+       16. PRINT STYLESHEET (@media print)
+       ========================================================================== */
+    @media print {
+      :root {
+        --bg-canvas: #FFFFFF !important;
+        --bg-surface: #FFFFFF !important;
+        --bg-subtle: #F4F4F6 !important;
+        --text-primary: #000000 !important;
+        --text-secondary: #333333 !important;
+        --text-tertiary: #555555 !important;
+        --border-hairline: #CCCCCC !important;
+        --border-strong: #999999 !important;
+      }
+      body {
+        background: #FFFFFF !important;
+        color: #000000 !important;
+        font-size: 12px;
+      }
+      .topbar,
+      .pwa-hint,
+      .summary-actions,
+      .whatif-section,
+      .offer-col-actions,
+      .info-trigger,
+      .modal-backdrop,
+      .no-print {
+        display: none !important;
+      }
+      .container {
+        max-width: 100%;
+        padding: 0;
+      }
+      .row-hidden {
+        display: table-row !important;
+      }
+      .table-wrap {
+        overflow: visible;
+        border: none;
+      }
+      .compare-table th:first-child,
+      .compare-table td:first-child {
+        position: static;
+      }
+      .surface, .summary-bar, .chart-panel {
+        break-inside: avoid;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- TOP HEADER -->
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a href="#top" class="brand" id="brandLink">
+        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+          <rect x="3" y="4" width="18" height="16" rx="3"></rect>
+          <path d="M7 9h10M7 13h5M7 17h3"></path>
+          <path d="M15 14l2 2 3-4"></path>
+        </svg>
+        <span>Leasingklar</span>
+      </a>
+
+      <nav class="nav-links" aria-label="Hauptnavigation">
+        <a href="#vergleich" class="nav-link">Vergleich</a>
+        <a href="#was-waere-wenn" class="nav-link">Was wäre, wenn</a>
+        <a href="#diagramme" class="nav-link">Diagramme</a>
+        <button type="button" class="nav-link" id="navGlobalsBtn">Annahmen</button>
+        <button type="button" class="nav-link" id="navSettingsBtn">KI &amp; Daten</button>
+      </nav>
+
+      <div class="topbar-actions">
+        <button type="button" class="btn btn-ghost btn-icon" id="installAppBtn" hidden aria-label="App installieren" title="App installieren">
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M12 3v12m0 0l-4-4m4 4l4-4"></path>
+            <path d="M4 17v2a2 2 0 002 2h12a2 2 0 002-2v-2"></path>
+          </svg>
+        </button>
+        <button type="button" class="btn btn-ghost btn-icon" id="themeToggleBtn" aria-label="Erscheinungsbild wechseln" title="Hell / Dunkel wechseln">
+          <svg class="icon" id="themeIcon" viewBox="0 0 24 24" aria-hidden="true">
+            <circle cx="12" cy="12" r="4"></circle>
+            <path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32l1.41 1.41M2 12h2m16 0h2M4.93 19.07l1.41-1.41m11.32-11.32l1.41-1.41"></path>
+          </svg>
+        </button>
+        <button type="button" class="btn btn-primary" id="topAddOfferBtn">
+          <svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M12 5v14M5 12h14"></path>
+          </svg>
+          <span>Angebot</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container" id="top">
+    <!-- Einmaliger PWA-Hinweis -->
+    <div class="pwa-hint" id="pwaHintBanner" hidden role="region" aria-label="Hinweis zur Installation">
+      <div style="display:flex;align-items:center;gap:10px;">
+        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M12 3v11m0-11l-4 4m4-4l4 4"></path>
+          <path d="M5 13v6a2 2 0 002 2h10a2 2 0 002-2v-6"></path>
+        </svg>
+        <span>Als Web-App speichern: Im Browser auf <strong>Teilen → Zum Home-Bildschirm</strong> tippen.</span>
+      </div>
+      <button type="button" class="mini-btn" id="dismissPwaHintBtn" aria-label="Hinweis schließen">Verstanden</button>
+    </div>
+
+    <!-- STARTBILDSCHIRM (Empty State) -->
+    <section class="empty-state" id="emptyState" aria-labelledby="emptyTitle">
+      <h1 class="empty-title" id="emptyTitle">Echte Gesamtkosten statt Lockraten.</h1>
+      <p class="empty-desc">Vergleiche zwei bis sechs Leasingangebote über alle Einmal-, Lauf-, Versicherungs- und Rückgabekosten hinweg – direkt und lokal im Browser.</p>
+      <div class="empty-actions">
+        <button type="button" class="btn btn-primary" id="emptyAddBtn">Angebot hinzufügen</button>
+        <button type="button" class="btn btn-secondary" id="emptySampleBtn">Beispiel laden</button>
+      </div>
+    </section>
+
+    <!-- HAUPTANSICHT -->
+    <div id="mainView" hidden>
+      <!-- Ergebnis-Leiste -->
+      <section class="summary-bar" aria-labelledby="summaryKicker">
+        <div>
+          <div class="summary-kicker" id="summaryKicker">Günstigstes Angebot nach Gesamtkosten</div>
+          <div class="summary-headline">
+            <span class="summary-total num" id="summaryTotal">–</span>
+            <span class="summary-offer-name" id="summaryOfferName">–</span>
+          </div>
+          <div class="summary-meta" id="summaryMeta"></div>
+        </div>
+        <div class="summary-actions">
+          <button type="button" class="btn btn-secondary" id="openGlobalsBtn">Globale Annahmen</button>
+          <button type="button" class="btn btn-ghost" id="printBtn">Drucken / PDF</button>
+          <button type="button" class="btn btn-ghost" id="exportCsvBtn">CSV</button>
+          <button type="button" class="btn btn-ghost" id="exportJsonBtn">JSON</button>
+        </div>
+      </section>
+
+      <!-- Hinweise & Warnungen -->
+      <div class="alerts-stack" id="alertsStack" aria-live="polite"></div>
+
+      <!-- Was wäre, wenn -->
+      <section class="section whatif-section" id="was-waere-wenn" aria-labelledby="whatifHeading">
+        <div class="section-head">
+          <h2 class="section-title" id="whatifHeading">Was wäre, wenn</h2>
+          <span class="section-subtitle">Alle Änderungen wirken sofort auf Tabelle und Diagramme</span>
+        </div>
+        <div class="surface whatif-grid">
+          <div class="whatif-control">
+            <div class="whatif-label-row">
+              <label class="whatif-label" for="whatIfKmSlider">Fahrleistung pro Jahr</label>
+              <span class="whatif-val num" id="whatIfKmDisplay">15.000 km</span>
+            </div>
+            <input type="range" id="whatIfKmSlider" min="0" max="40000" step="500" value="15000" />
+            <div class="segmented" role="group" aria-label="Kilometer-Szenario">
+              <button type="button" class="seg-btn" data-km-factor="0.8" aria-pressed="false">−20 %</button>
+              <button type="button" class="seg-btn" data-km-factor="1" aria-pressed="true">Plan</button>
+              <button type="button" class="seg-btn" data-km-factor="1.2" aria-pressed="false">+20 %</button>
+              <button type="button" class="seg-btn" data-km-factor="1.5" aria-pressed="false">+50 %</button>
+            </div>
+          </div>
+
+          <div class="whatif-control">
+            <div class="whatif-label-row">
+              <label class="whatif-label" for="whatIfHorizonSlider">Laufzeit-Szenario</label>
+              <span class="whatif-val num" id="whatIfHorizonDisplay">Laut Angebot</span>
+            </div>
+            <input type="range" id="whatIfHorizonSlider" min="0" max="60" step="6" value="0" />
+            <span class="field-hint">0 = Vertragslaufzeit je Angebot · 12–60 = Vergleichszeitraum</span>
+          </div>
+
+          <div class="whatif-control">
+            <div class="whatif-label-row">
+              <label class="whatif-label" for="whatIfInsSlider">Vollkasko pro Jahr</label>
+              <span class="whatif-val num" id="whatIfInsDisplay">840 €</span>
+            </div>
+            <input type="range" id="whatIfInsSlider" min="0" max="2400" step="30" value="840" />
+            <span class="field-hint">Separat vom Nutzer angegeben, unabhängig vom Angebot</span>
+          </div>
+
+          <div class="whatif-control">
+            <div class="whatif-label-row">
+              <span class="whatif-label">Erwarteter Minderwert (Rückgabe)</span>
+              <span class="whatif-val num" id="whatIfWearDisplay">450 €</span>
+            </div>
+            <div class="segmented" role="group" aria-label="Minderwert-Szenario">
+              <button type="button" class="seg-btn" data-wear="gering" aria-pressed="false">Gering</button>
+              <button type="button" class="seg-btn" data-wear="normal" aria-pressed="true">Normal</button>
+              <button type="button" class="seg-btn" data-wear="hoch" aria-pressed="false">Hoch</button>
+            </div>
+            <span class="field-hint">Schäden über normale Abnutzung hinaus</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- Vergleichstabelle -->
+      <section class="section" id="vergleich" aria-labelledby="compareHeading">
+        <div class="section-head">
+          <div>
+            <h2 class="section-title" id="compareHeading">Kostenvergleich im Detail</h2>
+            <span class="section-subtitle">Klicke auf einen Wert zum Bearbeiten oder auf (i) für den Rechenweg</span>
+          </div>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;" class="no-print">
+            <button type="button" class="btn btn-secondary" id="tableAddOfferBtn">+ Angebot hinzufügen</button>
+            <button type="button" class="btn btn-ghost" id="loadSampleBtn">Beispiel laden</button>
+          </div>
+        </div>
+
+        <div class="table-wrap">
+          <table class="compare-table" id="compareTable">
+            <thead id="compareThead"></thead>
+            <tbody id="compareTbody"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- Diagramme -->
+      <section class="section" id="diagramme" aria-labelledby="chartsHeading">
+        <div class="section-head">
+          <h2 class="section-title" id="chartsHeading">Visuelle Auswertung</h2>
+          <span class="section-subtitle">Kostenstruktur, zeitlicher Verlauf und Kilometer-Kipppunkte</span>
+        </div>
+
+        <div class="charts-layout">
+          <article class="surface chart-panel">
+            <div class="chart-head">
+              <h3 class="chart-title">Kostenblöcke je Angebot</h3>
+              <span class="chart-note">Gestapelt nach Gesamtkosten</span>
+            </div>
+            <div class="chart-legend">
+              <span class="legend-item"><span class="legend-swatch" style="background:var(--chart-c1)"></span>Leasingraten</span>
+              <span class="legend-item"><span class="legend-swatch" style="background:var(--chart-c2)"></span>Einmalig</span>
+              <span class="legend-item"><span class="legend-swatch" style="background:var(--chart-c3)"></span>Versicherung &amp; Betrieb</span>
+              <span class="legend-item"><span class="legend-swatch" style="background:var(--chart-c4)"></span>Rückgabe</span>
+            </div>
+            <div class="svg-wrap" id="stackedChartWrap"></div>
+          </article>
+
+          <article class="surface chart-panel">
+            <div class="chart-head">
+              <h3 class="chart-title">Kumulierte Kosten über die Laufzeit</h3>
+              <span class="chart-note">Monat 0 = Einmalzahlungen</span>
+            </div>
+            <div class="chart-legend" id="cumLegend"></div>
+            <div class="svg-wrap" id="cumChartWrap"></div>
+          </article>
+
+          <article class="surface chart-panel chart-wide">
+            <div class="chart-head">
+              <h3 class="chart-title">Kilometer-Szenario-Kurve</h3>
+              <span class="chart-note">Zeigt, ab welcher Jahresfahrleistung sich die Rangfolge ändert</span>
+            </div>
+            <div class="chart-legend" id="kmLegend"></div>
+            <div class="svg-wrap" id="kmChartWrap"></div>
+            <div class="breakeven-list" id="breakevenList"></div>
+          </article>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="app-footer">
+    <span>Hinweis: Alle Berechnungen dienen der Orientierung und stellen keine Rechts-, Steuer- oder Finanzberatung dar. Maßgeblich sind die Werte laut jeweiligem Leasingangebot.</span>
+    <span>Speicherung ausschließlich lokal im Browser (localStorage).</span>
+  </footer>
+
+  <!-- ========================================================================
+       MODAL 1: ANGEBOT HINZUFÜGEN (Text / PDF & Bild / Manuell)
+       ======================================================================== -->
+  <div class="modal-backdrop" id="importModal" role="dialog" aria-modal="true" aria-labelledby="importModalTitle">
+    <div class="modal-sheet">
+      <div class="modal-head">
+        <h2 class="modal-title" id="importModalTitle">Angebot hinzufügen</h2>
+        <button type="button" class="btn btn-ghost btn-icon" data-close="importModal" aria-label="Schließen">
+          <svg class="icon" viewBox="0 0 24 24"><path d="M18 6L6 18M6 6l12 12"></path></svg>
+        </button>
+      </div>
+      <div class="modal-body">
+        <div class="segmented" style="margin-bottom:var(--sp-4);" role="tablist" aria-label="Importmethode">
+          <button type="button" class="seg-btn active" role="tab" aria-selected="true" data-import-tab="text">Text einfügen</button>
+          <button type="button" class="seg-btn" role="tab" aria-selected="false" data-import-tab="file">PDF / Bild hochladen</button>
+          <button type="button" class="seg-btn" role="tab" aria-selected="false" data-import-tab="manual">Manuell erfassen</button>
+        </div>
+
+        <!-- TAB 1: TEXT -->
+        <div id="importTabText">
+          <div class="field">
+            <div class="field-label">
+              <label for="pasteOfferTextarea">Angebotstext (z. B. von Nullleasing, Leasingmarkt, Mivodo)</label>
+              <button type="button" class="mini-btn" id="insertSampleTextBtn">Beispieltext einfügen</button>
+            </div>
+            <textarea class="textarea" id="pasteOfferTextarea" placeholder="Füge hier den kopierten Text eines Leasingangebots ein (Rate, Laufzeit, km/Jahr, Sonderzahlung, Überführung, Mehrkilometer …)"></textarea>
+            <span class="field-hint">Alle erkannten Werte werden vor der Übernahme in einer Prüfansicht mit Textmarkierung gezeigt.</span>
+          </div>
+          <div style="display:flex;flex-wrap:wrap;gap:10px;margin-top:var(--sp-4);">
+            <button type="button" class="btn btn-primary" id="parseTextBtn">Text auslesen &amp; prüfen</button>
+            <button type="button" class="btn btn-secondary" id="aiFromTextBtn">Optional: Mit KI auslesen</button>
+          </div>
+        </div>
+
+        <!-- TAB 2: PDF / BILD -->
+        <div id="importTabFile" hidden>
+          <div class="dropzone" id="fileDropzone" tabindex="0" role="button" aria-label="PDF oder Bild auswählen oder hierher ziehen">
+            <svg class="icon icon-lg" style="margin:0 auto 8px;color:var(--text-secondary);" viewBox="0 0 24 24">
+              <path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"></path>
+              <path d="M14 2v6h6M12 18v-6m0 0l-3 3m3-3l3 3"></path>
+            </svg>
+            <div style="font-weight:600;">PDF oder Screenshot hier ablegen</div>
+            <div class="field-hint" style="margin-top:4px;">Oder klicken, um eine Datei auszuwählen. Dateien bleiben lokal im Browser.</div>
+            <input type="file" id="fileInput" accept=".pdf,image/*" hidden />
+          </div>
+
+          <div class="progress-ring-wrap" id="fileProgressWrap" hidden>
+            <svg width="48" height="48" viewBox="0 0 48 48" aria-hidden="true">
+              <circle cx="24" cy="24" r="20" stroke="var(--border-strong)" stroke-width="3.5" fill="none"></circle>
+              <circle id="progressRingCircle" class="progress-ring-circle" cx="24" cy="24" r="20" stroke="var(--accent)" stroke-width="3.5" fill="none" stroke-dasharray="125.66" stroke-dashoffset="125.66" stroke-linecap="round"></circle>
+            </svg>
+            <div style="min-width:0;flex:1;">
+              <div class="filename-ellipsis" id="fileProgressName">Datei.pdf</div>
+              <div class="field-hint" id="fileProgressStatus">Initialisiere …</div>
+            </div>
+          </div>
+
+          <div class="alert-item warn" id="fileErrorBox" hidden style="margin-top:var(--sp-4);">
+            <div class="alert-lead">
+              <svg class="icon alert-icon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"></circle><path d="M12 8v4m0 4h.01"></path></svg>
+              <div>
+                <div class="alert-title" id="fileErrorTitle">Auslesen im Browser nicht verfügbar</div>
+                <div class="alert-text" id="fileErrorMsg"></div>
+                <button type="button" class="btn btn-secondary" id="switchToTextFallbackBtn" style="margin-top:10px;">Stattdessen Text einfügen</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- TAB 3: MANUELL -->
+        <div id="importTabManual" hidden>
+          <p style="font-size:var(--fs-sm);color:var(--text-secondary);margin-bottom:var(--sp-4);">Öffne direkt die Eingabemaske, um ein neues Leasingangebot manuell einzutragen.</p>
+          <button type="button" class="btn btn-primary" id="startManualOfferBtn">Leeres Angebot anlegen</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========================================================================
+       MODAL 2: PRÜFANSICHT & ANGEBOTS-EDITOR (Pflicht vor Übernahme)
+       ======================================================================== -->
+  <div class="modal-backdrop" id="reviewModal" role="dialog" aria-modal="true" aria-labelledby="reviewModalTitle">
+    <div class="modal-sheet wide">
+      <div class="modal-head">
+        <div>
+          <h2 class="modal-title" id="reviewModalTitle">Angebot prüfen &amp; bearbeiten</h2>
+          <div class="field-hint" id="reviewModalSub">Werte prüfen, Status festlegen und mit „Übernehmen“ bestätigen</div>
+        </div>
+        <button type="button" class="btn btn-ghost btn-icon" data-close="reviewModal" aria-label="Schließen">
+          <svg class="icon" viewBox="0 0 24 24"><path d="M18 6L6 18M6 6l12 12"></path></svg>
+        </button>
+      </div>
+      <div class="modal-body" id="reviewModalBody"></div>
+      <div class="modal-foot">
+        <button type="button" class="btn btn-secondary" id="reviewRunAiBtn" hidden>Mit KI verfeinern</button>
+        <button type="button" class="btn btn-ghost" data-close="reviewModal">Abbrechen</button>
+        <button type="button" class="btn btn-primary" id="confirmReviewBtn">In Vergleich übernehmen</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========================================================================
+       MODAL 3: GLOBALE ANNAHMEN
+       ======================================================================== -->
+  <div class="modal-backdrop" id="globalsModal" role="dialog" aria-modal="true" aria-labelledby="globalsModalTitle">
+    <div class="modal-sheet">
+      <div class="modal-head">
+        <h2 class="modal-title" id="globalsModalTitle">Globale Annahmen</h2>
+        <button type="button" class="btn btn-ghost btn-icon" data-close="globalsModal" aria-label="Schließen">
+          <svg class="icon" viewBox="0 0 24 24"><path d="M18 6L6 18M6 6l12 12"></path></svg>
+        </button>
+      </div>
+      <div class="modal-body" id="globalsModalBody"></div>
+      <div class="modal-foot">
+        <button type="button" class="btn btn-primary" data-close="globalsModal">Fertig</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========================================================================
+       MODAL 4: INFO-SHEET („So wird das berechnet“)
+       ======================================================================== -->
+  <div class="modal-backdrop" id="formulaModal" role="dialog" aria-modal="true" aria-labelledby="formulaModalTitle">
+    <div class="modal-sheet">
+      <div class="modal-head">
+        <h2 class="modal-title" id="formulaModalTitle">So wird das berechnet</h2>
+        <button type="button" class="btn btn-ghost btn-icon" data-close="formulaModal" aria-label="Schließen">
+          <svg class="icon" viewBox="0 0 24 24"><path d="M18 6L6 18M6 6l12 12"></path></svg>
+        </button>
+      </div>
+      <div class="modal-body" id="formulaModalBody"></div>
+      <div class="modal-foot">
+        <button type="button" class="btn btn-primary" data-close="formulaModal">Schließen</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========================================================================
+       MODAL 5: EINSTELLUNGEN (KI-API-Key & Backup)
+       ======================================================================== -->
+  <div class="modal-backdrop" id="settingsModal" role="dialog" aria-modal="true" aria-labelledby="settingsModalTitle">
+    <div class="modal-sheet">
+      <div class="modal-head">
+        <h2 class="modal-title" id="settingsModalTitle">KI-Auslesen &amp; lokale Daten</h2>
+        <button type="button" class="btn btn-ghost btn-icon" data-close="settingsModal" aria-label="Schließen">
+          <svg class="icon" viewBox="0 0 24 24"><path d="M18 6L6 18M6 6l12 12"></path></svg>
+        </button>
+      </div>
+      <div class="modal-body">
+        <div class="field" style="margin-bottom:var(--sp-4);">
+          <label class="field-label" for="apiKeyInput">Eigener Gemini API-Schlüssel (optional)</label>
+          <div style="display:flex;gap:8px;">
+            <input type="password" class="input" id="apiKeyInput" placeholder="AIza…" autocomplete="off" />
+            <button type="button" class="btn btn-secondary" id="toggleApiKeyVisBtn">Anzeigen</button>
+          </div>
+          <span class="field-hint">Wird ausschließlich lokal in Ihrem Browser (localStorage) gespeichert und nie fest im Code hinterlegt. Bei KI-Auslesen wird nur der extrahierte Text übertragen, niemals Originaldateien.</span>
+        </div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:var(--sp-5);">
+          <button type="button" class="btn btn-primary" id="saveApiKeyBtn">Schlüssel speichern</button>
+          <button type="button" class="btn btn-ghost btn-danger-text" id="clearApiKeyBtn">Schlüssel entfernen</button>
+        </div>
+
+        <hr style="border:none;border-top:1px solid var(--border-hairline);margin:var(--sp-4) 0;" />
+
+        <div class="field">
+          <span class="field-label">Vergleich importieren oder zurücksetzen</span>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:6px;">
+            <label class="btn btn-secondary" style="cursor:pointer;">
+              JSON-Datei laden
+              <input type="file" id="importJsonInput" accept=".json,application/json" hidden />
+            </label>
+            <button type="button" class="btn btn-ghost btn-danger-text" id="resetAllDataBtn">Alle Angebote löschen</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========================================================================
+       MODAL 6: DATENSCHUTZ-HINWEIS VOR KI-ÜBERTRAGUNG
+       ======================================================================== -->
+  <div class="modal-backdrop" id="aiConsentModal" role="dialog" aria-modal="true" aria-labelledby="aiConsentTitle">
+    <div class="modal-sheet">
+      <div class="modal-head">
+        <h2 class="modal-title" id="aiConsentTitle">Datenschutzhinweis vor KI-Auslesen</h2>
+        <button type="button" class="btn btn-ghost btn-icon" data-close="aiConsentModal" aria-label="Schließen">
+          <svg class="icon" viewBox="0 0 24 24"><path d="M18 6L6 18M6 6l12 12"></path></svg>
+        </button>
+      </div>
+      <div class="modal-body">
+        <p style="font-size:var(--fs-sm);color:var(--text-secondary);margin-bottom:var(--sp-3);">
+          Vor dem Senden bitte prüfen: Es wird ausschließlich der unten gezeigte Text über Ihren eigenen API-Schlüssel an Google Gemini gesendet, um die Felder im Leasing-Datenmodell strukturiert auszulesen. Es werden keine PDF- oder Bilddateien hochgeladen.
+        </p>
+        <div class="review-doc-pane" id="aiConsentPreview" style="max-height:220px;"></div>
+        <div class="field-hint" id="aiConsentStatus" style="margin-top:var(--sp-3);"></div>
+      </div>
+      <div class="modal-foot">
+        <button type="button" class="btn btn-ghost" data-close="aiConsentModal">Abbrechen</button>
+        <button type="button" class="btn btn-primary" id="confirmAiSendBtn">Text jetzt mit KI auslesen</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      /* ======================================================================
+         1. CONSTANTS, STORAGE KEYS & DEFAULTS
+         ====================================================================== */
+      const STORAGE_STATE_KEY = 'leasingklar_state_v1';
+      const STORAGE_APIKEY_KEY = 'leasingklar_api_key_v1';
+      const STORAGE_PWA_HINT_KEY = 'leasingklar_pwa_hint_dismissed_v1';
+      const MAX_OFFERS = 6;
+
+      const SOURCE_LABELS = {
+        manuell: 'Manuell',
+        text: 'Text',
+        pdf: 'PDF',
+        ocr: 'OCR',
+        ki: 'KI'
+      };
+
+      const STATUS_LABELS = {
+        gesichert: 'Gesichert',
+        unsicher: 'Unsicher',
+        fehlt: 'Fehlt'
+      };
+
+      const MINDERWERT_MAP = {
+        gering: 0,
+        normal: 450,
+        hoch: 1200
+      };
+
+      function createField(value, quelle = 'manuell', status = null, candidates = null, excerpt = null) {
+        const resolvedStatus = status || (value === null || value === undefined || value === '' ? 'fehlt' : 'gesichert');
+        return { value, quelle, status: resolvedStatus, candidates: candidates || null, excerpt: excerpt || null };
+      }
+
+      function defaultGlobals() {
+        return {
+          erwarteteKmProJahr: 15000,
+          kmFaktor: 1, // 0.8, 1, 1.2, 1.5
+          horizonOverride: 0, // 0 = je Angebot, 12..60 = Vergleichszeitraum
+          vollkaskoProJahr: 840,
+          teilkaskoHaftpflichtProJahr: 0,
+          selbstbeteiligung: 500,
+          kfzSteuerProJahr: 140,
+          kfzSteuerIstSchaetzung: true,
+          wartungProJahr: 420,
+          reifenProJahr: 180,
+          energieAktiv: false,
+          verbrennerVerbrauch: 6.5,
+          verbrennerPreis: 1.79,
+          elektroVerbrauch: 18.0,
+          elektroPreis: 0.42,
+          minderwertSzenario: 'normal'
+        };
+      }
+
+      const defaultState = {
+        offers: [],
+        globals: defaultGlobals(),
+        theme: 'auto',
+        collapsedGroups: {}
+      };
+
+      let state = loadState();
+      let activeReviewDraft = null; // { mode: 'add'|'edit', offerIndex: number|null, offer: Offer, rawText: string, methodLabel: string }
+      let pendingAiText = '';
+      let pendingAiTarget = 'import'; // 'import' | 'review'
+      let deferredInstallPrompt = null;
+      const animatedNumbers = new WeakMap();
+
+      /* ======================================================================
+         2. PWA MANIFEST (BLOB), CANVAS PNG ICONS (180/192/512) & SW
+         ====================================================================== */
+      function initPWA() {
+        try {
+          function drawIcon(size, maskablePaddingRatio) {
+            const c = document.createElement('canvas');
+            c.width = size;
+            c.height = size;
+            const ctx = c.getContext('2d');
+            if (!ctx) return '';
+            // Solid crisp background
+            ctx.fillStyle = '#1B7A4E';
+            ctx.fillRect(0, 0, size, size);
+
+            const pad = size * maskablePaddingRatio;
+            const inner = size - pad * 2;
+            ctx.strokeStyle = '#FFFFFF';
+            ctx.lineWidth = Math.max(4, inner * 0.08);
+            ctx.lineCap = 'round';
+            ctx.lineJoin = 'round';
+
+            // Stylized ledger / check mark inside safe zone
+            const rx = pad + inner * 0.14;
+            const ry = pad + inner * 0.16;
+            const rw = inner * 0.72;
+            const rh = inner * 0.68;
+            const rad = inner * 0.12;
+            ctx.beginPath();
+            ctx.moveTo(rx + rad, ry);
+            ctx.lineTo(rx + rw - rad, ry);
+            ctx.quadraticCurveTo(rx + rw, ry, rx + rw, ry + rad);
+            ctx.lineTo(rx + rw, ry + rh - rad);
+            ctx.quadraticCurveTo(rx + rw, ry + rh, rx + rw - rad, ry + rh);
+            ctx.lineTo(rx + rad, ry + rh);
+            ctx.quadraticCurveTo(rx, ry + rh, rx, ry + rh - rad);
+            ctx.lineTo(rx, ry + rad);
+            ctx.quadraticCurveTo(rx, ry, rx + rad, ry);
+            ctx.stroke();
+
+            ctx.beginPath();
+            ctx.moveTo(rx + rw * 0.22, ry + rh * 0.34);
+            ctx.lineTo(rx + rw * 0.78, ry + rh * 0.34);
+            ctx.moveTo(rx + rw * 0.22, ry + rh * 0.54);
+            ctx.lineTo(rx + rw * 0.50, ry + rh * 0.54);
+            ctx.stroke();
+
+            ctx.beginPath();
+            ctx.moveTo(rx + rw * 0.55, ry + rh * 0.66);
+            ctx.lineTo(rx + rw * 0.66, ry + rh * 0.77);
+            ctx.lineTo(rx + rw * 0.84, ry + rh * 0.55);
+            ctx.stroke();
+
+            return c.toDataURL('image/png');
+          }
+
+          const icon180 = drawIcon(180, 0.08);
+          const icon192 = drawIcon(192, 0.08);
+          const icon512 = drawIcon(512, 0.08);
+          const iconMaskable = drawIcon(512, 0.16);
+
+          if (icon180) {
+            document.getElementById('appleTouchIconLink').href = icon180;
+            document.getElementById('appIconLink').href = icon192;
+          }
+
+          const manifestObj = {
+            id: '/',
+            name: 'Leasingklar – Gesamtkosten-Leasingvergleich',
+            short_name: 'Leasingklar',
+            description: 'Echte Gesamtkosten für 2 bis 6 Leasingangebote vergleichen.',
+            start_url: '/',
+            scope: '/',
+            display: 'standalone',
+            background_color: '#F5F5F7',
+            theme_color: '#1B7A4E',
+            icons: [
+              { src: icon192, sizes: '192x192', type: 'image/png', purpose: 'any' },
+              { src: icon512, sizes: '512x512', type: 'image/png', purpose: 'any' },
+              { src: iconMaskable, sizes: '512x512', type: 'image/png', purpose: 'maskable' }
+            ]
+          };
+
+          const manifestBlob = new Blob([JSON.stringify(manifestObj)], { type: 'application/manifest+json' });
+          document.getElementById('manifestLink').href = URL.createObjectURL(manifestBlob);
+
+          // Offline caching via Cache API when supported on HTTP(S) without throwing console errors
+          if ('caches' in window && location.protocol.startsWith('http')) {
+            caches.open('leasingklar-shell-v1').then((cache) => {
+              cache.add(location.href).catch(() => {});
+            }).catch(() => {});
+          }
+
+          // Register optional sw.js only if explicitly present on server (no 404 console error)
+          if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
+            fetch('./sw.js', { method: 'HEAD' }).then((res) => {
+              if (res.ok) {
+                navigator.serviceWorker.register('./sw.js').catch(() => {});
+              }
+            }).catch(() => {});
+          }
+        } catch (_) {
+          // Graceful fallback in restricted contexts
+        }
+
+        const isStandalone = window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone === true;
+        const dismissed = localStorage.getItem(STORAGE_PWA_HINT_KEY) === '1';
+        if (!isStandalone && !dismissed) {
+          document.getElementById('pwaHintBanner').hidden = false;
+        }
+
+        window.addEventListener('beforeinstallprompt', (e) => {
+          e.preventDefault();
+          deferredInstallPrompt = e;
+          const btn = document.getElementById('installAppBtn');
+          if (!isStandalone) btn.hidden = false;
+        });
+
+        window.addEventListener('appinstalled', () => {
+          deferredInstallPrompt = null;
+          document.getElementById('installAppBtn').hidden = true;
+          document.getElementById('pwaHintBanner').hidden = true;
+        });
+      }
+
+      /* ======================================================================
+         3. PERSISTENCE & THEME
+         ====================================================================== */
+      function loadState() {
+        try {
+          const raw = localStorage.getItem(STORAGE_STATE_KEY);
+          if (!raw) return structuredCloneSafe(defaultState);
+          const parsed = JSON.parse(raw);
+          return {
+            offers: Array.isArray(parsed.offers) ? parsed.offers.slice(0, MAX_OFFERS) : [],
+            globals: { ...defaultGlobals(), ...(parsed.globals || {}) },
+            theme: parsed.theme || 'auto',
+            collapsedGroups: parsed.collapsedGroups || {}
+          };
+        } catch (_) {
+          return structuredCloneSafe(defaultState);
+        }
+      }
+
+      function saveState() {
+        try {
+          localStorage.setItem(STORAGE_STATE_KEY, JSON.stringify(state));
+        } catch (_) {}
+      }
+
+      function structuredCloneSafe(obj) {
+        return JSON.parse(JSON.stringify(obj));
+      }
+
+      function applyTheme() {
+        const root = document.documentElement;
+        root.setAttribute('data-theme', state.theme);
+        const isDark = state.theme === 'dark' || (state.theme === 'auto' && window.matchMedia('(prefers-color-scheme: dark)').matches);
+        const icon = document.getElementById('themeIcon');
+        if (isDark) {
+          icon.innerHTML = '<path d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"></path>';
+        } else {
+          icon.innerHTML = '<circle cx="12" cy="12" r="4"></circle><path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32l1.41 1.41M2 12h2m16 0h2M4.93 19.07l1.41-1.41m11.32-11.32l1.41-1.41"></path>';
+        }
+        const metaTheme = document.querySelector('meta[name="theme-color"]:not([media])') || document.querySelector('meta[name="theme-color"]');
+        if (metaTheme) {
+          document.querySelectorAll('meta[name="theme-color"]').forEach((m) => {
+            m.setAttribute('content', isDark ? '#000000' : '#F5F5F7');
+          });
+        }
+      }
+
+      /* ======================================================================
+         4. FORMATTING HELPERS
+         ====================================================================== */
+      const fmtEur = new Intl.NumberFormat('de-DE', { style: 'currency', currency: 'EUR', maximumFractionDigits: 0 });
+      const fmtEur2 = new Intl.NumberFormat('de-DE', { style: 'currency', currency: 'EUR', minimumFractionDigits: 2, maximumFractionDigits: 2 });
+      const fmtEur3 = new Intl.NumberFormat('de-DE', { style: 'currency', currency: 'EUR', minimumFractionDigits: 3, maximumFractionDigits: 3 });
+      const fmtNum = new Intl.NumberFormat('de-DE', { maximumFractionDigits: 0 });
+      const fmtDec2 = new Intl.NumberFormat('de-DE', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+
+      function formatEuro(v, decimals = 0) {
+        if (v === null || v === undefined || Number.isNaN(v)) return '–';
+        if (decimals === 2) return fmtEur2.format(v);
+        if (decimals === 3) return fmtEur3.format(v);
+        return fmtEur.format(v);
+      }
+
+      function animateValue(el, targetValue, formatter) {
+        if (!el) return;
+        const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        const prev = animatedNumbers.get(el);
+        if (reduce || prev === undefined || targetValue === null || Number.isNaN(targetValue)) {
+          animatedNumbers.set(el, targetValue);
+          el.textContent = formatter(targetValue);
+          return;
+        }
+        const start = prev;
+        const diff = targetValue - start;
+        if (Math.abs(diff) < 0.5) {
+          animatedNumbers.set(el, targetValue);
+          el.textContent = formatter(targetValue);
+          return;
+        }
+        const duration = 320;
+        const startTime = performance.now();
+        function step(now) {
+          const t = Math.min(1, (now - startTime) / duration);
+          const eased = 1 - Math.pow(1 - t, 3);
+          const current = start + diff * eased;
+          el.textContent = formatter(current);
+          if (t < 1) {
+            requestAnimationFrame(step);
+          } else {
+            animatedNumbers.set(el, targetValue);
+            el.textContent = formatter(targetValue);
+          }
+        }
+        requestAnimationFrame(step);
+      }
+
+      function escapeHtml(str) {
+        return String(str ?? '')
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;');
+      }
+
+      /* ======================================================================
+         5. SAMPLE DATA
+         ====================================================================== */
+      function loadSampleOffers() {
+        state.offers = [
+          {
+            id: 'smp-1',
+            name: 'Nullleasing · Händler A',
+            fahrzeug: 'VW Golf 1.5 eTSI Life',
+            antrieb: 'verbrenner',
+            bruttolistenpreis: createField(34900, 'text', 'gesichert'),
+            laufzeit: createField(36, 'text', 'gesichert'),
+            kmProJahr: createField(10000, 'text', 'gesichert'),
+            monatsrate: createField(169, 'text', 'gesichert'),
+            sonderzahlung: createField(1990, 'text', 'gesichert'),
+            ueberfuehrung: createField(1390, 'text', 'gesichert'),
+            zulassung: createField(185, 'text', 'gesichert'),
+            gebuehren: createField(190, 'text', 'gesichert'),
+            weiterePflichtkosten: [
+              { id: 'wp-1', label: 'Rückholservice / Aufbereitung', betrag: 149, quelle: 'text', status: 'gesichert' }
+            ],
+            mehrKmPreis: createField(0.18, 'text', 'gesichert'),
+            minderKmErstattung: createField(0.05, 'text', 'gesichert'),
+            minderKmObergrenze: createField(5000, 'text', 'gesichert'),
+            toleranzgrenze: createField(2500, 'text', 'gesichert'),
+            wartungImPaket: createField(false, 'text', 'gesichert'),
+            hinweise: 'Niedrige Monatsrate, aber 10.000 km/Jahr und hohe Überführung + Sonderzahlung.'
+          },
+          {
+            id: 'smp-2',
+            name: 'Leasingmarkt · Direktanbieter',
+            fahrzeug: 'Škoda Octavia Combi 1.5 TSI',
+            antrieb: 'verbrenner',
+            bruttolistenpreis: createField(36400, 'text', 'gesichert'),
+            laufzeit: createField(36, 'text', 'gesichert'),
+            kmProJahr: createField(15000, 'text', 'gesichert'),
+            monatsrate: createField(259, 'text', 'gesichert'),
+            sonderzahlung: createField(0, 'text', 'gesichert'),
+            ueberfuehrung: createField(990, 'text', 'gesichert'),
+            zulassung: createField(0, 'text', 'gesichert'),
+            gebuehren: createField(0, 'text', 'gesichert'),
+            weiterePflichtkosten: [],
+            mehrKmPreis: createField(0.11, 'text', 'gesichert'),
+            minderKmErstattung: createField(0.07, 'text', 'gesichert'),
+            minderKmObergrenze: createField(10000, 'text', 'gesichert'),
+            toleranzgrenze: createField(2500, 'text', 'gesichert'),
+            wartungImPaket: createField(true, 'text', 'gesichert'),
+            hinweise: 'Keine Sonderzahlung, Wartung & Verschleiß bereits enthalten.'
+          },
+          {
+            id: 'smp-3',
+            name: 'Mivodo · Elektro-Aktion',
+            fahrzeug: 'Cupra Born 58 kWh',
+            antrieb: 'elektro',
+            bruttolistenpreis: createField(40200, 'text', 'gesichert'),
+            laufzeit: createField(24, 'text', 'gesichert'),
+            kmProJahr: createField(15000, 'text', 'gesichert'),
+            monatsrate: createField(289, 'text', 'gesichert'),
+            sonderzahlung: createField(0, 'text', 'gesichert'),
+            ueberfuehrung: createField(1150, 'text', 'gesichert'),
+            zulassung: createField(140, 'text', 'gesichert'),
+            gebuehren: createField(0, 'text', 'gesichert'),
+            weiterePflichtkosten: [],
+            mehrKmPreis: createField(0.12, 'text', 'gesichert'),
+            minderKmErstattung: createField(0.06, 'text', 'gesichert'),
+            minderKmObergrenze: createField(7500, 'text', 'gesichert'),
+            toleranzgrenze: createField(2500, 'text', 'gesichert'),
+            wartungImPaket: createField(false, 'text', 'gesichert'),
+            hinweise: 'Kürzere Laufzeit (24 Mon.); Kfz-Steuer für E-Auto befreit.'
+          }
+        ];
+        saveState();
+        renderAll();
+      }
+
+      /* ======================================================================
+         6. CALCULATION ENGINE (Missing-safe Best / Worst Case)
+         ====================================================================== */
+      function valOf(field) {
+        if (!field || field.status === 'fehlt') return null;
+        if (field.value === null || field.value === undefined || field.value === '') return null;
+        return field.value;
+      }
+
+      function computeOfferMetrics(offer, overrideKmJahr = null, overrideHorizon = null) {
+        const g = state.globals;
+        const missingFields = [];
+        const uncertainFields = [];
+
+        const fieldChecks = [
+          ['monatsrate', 'Monatsrate'],
+          ['laufzeit', 'Laufzeit'],
+          ['kmProJahr', 'Kilometer/Jahr'],
+          ['sonderzahlung', 'Sonderzahlung'],
+          ['ueberfuehrung', 'Überführung'],
+          ['zulassung', 'Zulassung'],
+          ['gebuehren', 'Bearbeitungsgebühr'],
+          ['mehrKmPreis', 'Preis je Mehrkilometer'],
+          ['bruttolistenpreis', 'Bruttolistenpreis']
+        ];
+
+        for (const [key, label] of fieldChecks) {
+          const f = offer[key];
+          if (!f || f.status === 'fehlt' || f.value === null || f.value === undefined || f.value === '') {
+            missingFields.push(label);
+          } else if (f.status === 'unsicher') {
+            uncertainFields.push(label);
+          }
+        }
+
+        const rawLaufzeit = valOf(offer.laufzeit);
+        const rawRate = valOf(offer.monatsrate);
+        const rawKmJahr = valOf(offer.kmProJahr);
+        const blp = valOf(offer.bruttolistenpreis);
+
+        // Effective horizon (either offer contract duration or user-selected comparative horizon)
+        const activeHorizon = overrideHorizon !== null
+          ? overrideHorizon
+          : (g.horizonOverride > 0 ? g.horizonOverride : rawLaufzeit);
+
+        const effKmJahr = overrideKmJahr !== null
+          ? overrideKmJahr
+          : Math.max(0, g.erwarteteKmProJahr * g.kmFaktor);
+
+        const hasCore = rawLaufzeit !== null && rawRate !== null && activeHorizon !== null && activeHorizon > 0;
+
+        if (!hasCore) {
+          return {
+            incomplete: true,
+            coreMissing: true,
+            missingFields,
+            uncertainFields,
+            laufzeit: activeHorizon,
+            effKmJahr,
+            total: null,
+            bestTotal: null,
+            worstTotal: null,
+            effMonthly: null,
+            costPerKm: null,
+            leasingFactor: null,
+            einmalig: null,
+            laufend: null,
+            versicherung: null,
+            betrieb: null,
+            steuer: null,
+            wartung: null,
+            reifen: null,
+            energie: null,
+            rueckgabe: null,
+            mehrKmKosten: null,
+            minderKmErstattungSum: null,
+            minderwert: null,
+            deltaKm: null,
+            gesamtFahrleistung: null
+          };
+        }
+
+        const jahre = activeHorizon / 12;
+        const sonder = valOf(offer.sonderzahlung);
+        const ueberf = valOf(offer.ueberfuehrung);
+        const zulas = valOf(offer.zulassung);
+        const geb = valOf(offer.gebuehren);
+        const extraSum = (offer.weiterePflichtkosten || []).reduce((acc, item) => {
+          return acc + (item.status !== 'fehlt' && typeof item.betrag === 'number' ? item.betrag : 0);
+        }, 0);
+
+        // Expected point values (missing non-core items never silently assumed 0 without Best/Worst span)
+        const sonderExp = sonder ?? 0;
+        const ueberfExp = ueberf ?? 0;
+        const zulasExp = zulas ?? 0;
+        const gebExp = geb ?? 0;
+        const einmalig = sonderExp + ueberfExp + zulasExp + gebExp + extraSum;
+
+        // Best / Worst Bounds for Einmalig
+        const einmaligBest = (sonder ?? 0) + (ueberf ?? 0) + (zulas ?? 0) + (geb ?? 0) + extraSum;
+        const einmaligWorst = (sonder ?? 2000) + (ueberf ?? 1290) + (zulas ?? 180) + (geb ?? 250) + extraSum;
+
+        const laufend = rawRate * activeHorizon;
+        const versicherung = (g.vollkaskoProJahr + g.teilkaskoHaftpflichtProJahr) * jahre;
+
+        // Kfz-Steuer: Elektrofahrzeuge sind i.d.R. steuerbefreit (in D bis 2030), falls nicht manuell angepasst
+        const steuer = (offer.antrieb === 'elektro' && g.kfzSteuerIstSchaetzung) ? 0 : g.kfzSteuerProJahr * jahre;
+
+        const wartungPaketVal = valOf(offer.wartungImPaket);
+        const wartung = wartungPaketVal === true ? 0 : g.wartungProJahr * jahre;
+        const wartungBest = wartungPaketVal === null ? 0 : wartung;
+        const wartungWorst = wartungPaketVal === true ? 0 : g.wartungProJahr * jahre;
+
+        const reifen = g.reifenProJahr * jahre;
+        const gesamtFahrleistung = effKmJahr * jahre;
+
+        let energie = 0;
+        if (g.energieAktiv && gesamtFahrleistung > 0) {
+          if (offer.antrieb === 'elektro') {
+            energie = (gesamtFahrleistung / 100) * g.elektroVerbrauch * g.elektroPreis;
+          } else {
+            energie = (gesamtFahrleistung / 100) * g.verbrennerVerbrauch * g.verbrennerPreis;
+          }
+        }
+
+        const betrieb = steuer + wartung + reifen + energie;
+
+        // Kilometer delta & return costs
+        const vertragsKmJahr = rawKmJahr ?? effKmJahr;
+        const vertragsGesamtKm = vertragsKmJahr * jahre;
+        const deltaKm = gesamtFahrleistung - vertragsGesamtKm;
+        const toleranz = valOf(offer.toleranzgrenze) ?? 0;
+        const mehrPreis = valOf(offer.mehrKmPreis);
+        const minderPreis = valOf(offer.minderKmErstattung);
+        const minderCap = valOf(offer.minderKmObergrenze);
+
+        let mehrKmKosten = 0;
+        let mehrKmBest = 0;
+        let mehrKmWorst = 0;
+        let minderKmErstattungSum = 0;
+        let minderKmBest = 0;
+        let minderKmWorst = 0;
+
+        if (rawKmJahr !== null) {
+          if (deltaKm > toleranz) {
+            const billableMehr = deltaKm - toleranz;
+            mehrKmKosten = billableMehr * (mehrPreis ?? 0);
+            mehrKmBest = billableMehr * (mehrPreis ?? 0.08);
+            mehrKmWorst = billableMehr * (mehrPreis ?? 0.25);
+          } else if (deltaKm < -toleranz) {
+            const rawMinder = Math.abs(deltaKm) - toleranz;
+            const cappedMinder = minderCap !== null ? Math.min(rawMinder, minderCap) : rawMinder;
+            minderKmErstattungSum = cappedMinder * (minderPreis ?? 0);
+            minderKmBest = cappedMinder * (minderPreis ?? 0.08);
+            minderKmWorst = cappedMinder * (minderPreis ?? 0);
+          }
+        } else {
+          // If contract km/year missing, wide uncertainty band
+          mehrKmWorst = Math.max(0, gesamtFahrleistung - 10000 * jahre) * (mehrPreis ?? 0.20);
+        }
+
+        const minderwert = MINDERWERT_MAP[g.minderwertSzenario] ?? 450;
+        const rueckgabe = mehrKmKosten - minderKmErstattungSum + minderwert;
+        const rueckgabeBest = mehrKmBest - minderKmBest + minderwert;
+        const rueckgabeWorst = mehrKmWorst - minderKmWorst + minderwert;
+
+        const total = einmalig + laufend + versicherung + betrieb + rueckgabe;
+        const bestTotal = einmaligBest + laufend + versicherung + steuer + wartungBest + reifen + energie + rueckgabeBest;
+        const worstTotal = einmaligWorst + laufend + versicherung + steuer + wartungWorst + reifen + energie + rueckgabeWorst;
+
+        const incomplete = missingFields.length > 0;
+        const effMonthly = total / activeHorizon;
+        const costPerKm = gesamtFahrleistung > 0 ? total / gesamtFahrleistung : null;
+        const leasingFactor = (blp && blp > 0) ? ((rawRate + (sonderExp / activeHorizon)) / blp) * 100 : null;
+
+        return {
+          incomplete,
+          coreMissing: false,
+          missingFields,
+          uncertainFields,
+          laufzeit: activeHorizon,
+          contractLaufzeit: rawLaufzeit,
+          effKmJahr,
+          gesamtFahrleistung,
+          vertragsGesamtKm,
+          deltaKm,
+          toleranz,
+          einmalig,
+          laufend,
+          versicherung,
+          steuer,
+          wartung,
+          reifen,
+          energie,
+          betrieb,
+          mehrKmKosten,
+          minderKmErstattungSum,
+          minderwert,
+          rueckgabe,
+          total,
+          bestTotal,
+          worstTotal,
+          effMonthly,
+          costPerKm,
+          leasingFactor
+        };
+      }
+
+      /* ======================================================================
+         7. GERMAN LEASING TEXT PARSER (WITH OFFSETS & AMBIGUITY DETECTION)
+         ====================================================================== */
+      function parseGermanNumber(raw) {
+        if (!raw) return null;
+        let s = String(raw).trim().replace(/\s+/g, '');
+        if (/^\d{1,3}(\.\d{3})+(,\d+)?$/.test(s)) {
+          s = s.replace(/\./g, '').replace(',', '.');
+        } else if (/^\d+(,\d+)$/.test(s)) {
+          s = s.replace(',', '.');
+        } else if (/^\d{1,3}(\.\d{3})+$/.test(s)) {
+          s = s.replace(/\./g, '');
+        }
+        const n = parseFloat(s);
+        return Number.isFinite(n) ? n : null;
+      }
+
+      function parseLeasingText(rawText) {
+        const text = String(rawText || '');
+        const marks = [];
+
+        function collectMatches(regexList, filterFn) {
+          const found = [];
+          const seenVals = new Set();
+          for (const rx of regexList) {
+            const globalRx = new RegExp(rx.source, rx.flags.includes('g') ? rx.flags : rx.flags + 'g');
+            let m;
+            while ((m = globalRx.exec(text)) !== null) {
+              const rawNum = m[1];
+              const val = parseGermanNumber(rawNum);
+              if (val === null) continue;
+              if (filterFn && !filterFn(val, m[0])) continue;
+              const roundedKey = String(Math.round(val * 1000) / 1000);
+              if (!seenVals.has(roundedKey)) {
+                seenVals.add(roundedKey);
+                found.push({
+                  value: val,
+                  start: m.index,
+                  end: m.index + m[0].length,
+                  excerpt: m[0].trim()
+                });
+              }
+            }
+          }
+          return found;
+        }
+
+        function toField(matches, fieldKey) {
+          if (!matches.length) return createField(null, 'text', 'fehlt');
+          const primary = matches[0];
+          marks.push({ fieldKey, start: primary.start, end: primary.end, excerpt: primary.excerpt });
+          if (matches.length === 1) {
+            return createField(primary.value, 'text', 'gesichert', null, primary.excerpt);
+          }
+          return createField(
+            primary.value,
+            'text',
+            'unsicher',
+            matches.map((m) => ({ value: m.value, label: m.excerpt })),
+            primary.excerpt
+          );
+        }
+
+        // Monatsrate
+        const rateMatches = collectMatches([
+          /(?:monatsrate|leasingrate|mtl\.?\s*rate|monatliche\s*rate|rate)[^\d\n]{0,25}?(\d{2,4}(?:[.,]\d{1,2})?)\s*(?:€|eur|,-)/i,
+          /(\d{2,4}(?:[.,]\d{1,2})?)\s*(?:€|eur)\s*(?:\/\s*monat|pro\s*monat|mtl\.?)/i
+        ], (v) => v >= 49 && v <= 2500);
+
+        // Laufzeit
+        const laufzeitMatches = collectMatches([
+          /(?:laufzeit|vertragsdauer|dauer)[^\d\n]{0,20}?(\d{2})\s*(?:monate|monaten|mon\.?)/i,
+          /(\d{2})\s*(?:monate|monaten)\s*(?:laufzeit)?/i
+        ], (v) => v >= 12 && v <= 60);
+
+        // Kilometer / Jahr
+        const kmMatches = collectMatches([
+          /(?:fahrleistung|laufleistung|freikilometer|kilometer)[^\d\n]{0,25}?(\d{1,2}(?:\.\d{3})|\d{4,5})\s*(?:km)/i,
+          /(\d{1,2}(?:\.\d{3})|\d{4,5})\s*km\s*(?:\/\s*jahr|pro\s*jahr|p\.?\s*a\.?|jährlich)/i
+        ], (v) => v >= 2500 && v <= 100000);
+
+        // Sonderzahlung
+        let sonderMatches = collectMatches([
+          /(?:sonderzahlung|anzahlung|leasingsonderzahlung|einmalzahlung)[^\d\n]{0,25}?(\d{1,5}(?:[.,]\d{1,2})?)\s*(?:€|eur|,-)/i
+        ], (v) => v >= 0 && v <= 50000);
+        if (!sonderMatches.length && /(?:ohne\s*(?:anzahlung|sonderzahlung)|keine\s*(?:anzahlung|sonderzahlung)|0\s*(?:€|eur)\s*(?:anzahlung|sonderzahlung))/i.test(text)) {
+          const m = text.match(/(?:ohne\s*(?:anzahlung|sonderzahlung)|keine\s*(?:anzahlung|sonderzahlung)|0\s*(?:€|eur)\s*(?:anzahlung|sonderzahlung))/i);
+          sonderMatches = [{ value: 0, start: m.index, end: m.index + m[0].length, excerpt: m[0] }];
+        }
+
+        // Überführung
+        const ueberfMatches = collectMatches([
+          /(?:überführung(?:skosten)?|ueberfuehrung(?:skosten)?|transport(?:kosten)?|werkswagenabholung|auslieferungspauschale)[^\d\n]{0,25}?(\d{1,5}(?:[.,]\d{1,2})?)\s*(?:€|eur|,-)/i
+        ], (v) => v >= 0 && v <= 6000);
+
+        // Zulassung
+        const zulasMatches = collectMatches([
+          /(?:zulassung(?:skosten)?|anmeldekosten)[^\d\n]{0,25}?(\d{1,4}(?:[.,]\d{1,2})?)\s*(?:€|eur|,-)/i
+        ], (v) => v >= 0 && v <= 1000);
+
+        // Bearbeitungs-/Bereitstellungsgebühr
+        const gebMatches = collectMatches([
+          /(?:bereitstellung(?:sgebühr|skosten)?|bearbeitungsgebühr|vertragsgebühr|abwicklungsgebühr)[^\d\n]{0,25}?(\d{1,4}(?:[.,]\d{1,2})?)\s*(?:€|eur|,-)/i
+        ], (v) => v >= 0 && v <= 2000);
+
+        // Bruttolistenpreis
+        const blpMatches = collectMatches([
+          /(?:bruttolistenpreis|listenpreis|blp|uvp|fahrzeugpreis)[^\d\n]{0,25}?(\d{2}\.\d{3}(?:,\d{1,2})?|\d{5,6}(?:,\d{1,2})?)\s*(?:€|eur|,-)?/i
+        ], (v) => v >= 8000 && v <= 250000);
+
+        // Mehrkilometerpreis (detect ct vs EUR)
+        const mehrMatches = [];
+        const mehrRx = /(?:mehrkilometer|mehr-km|mehr\s*km|zusatzkilometer)[^\d\n]{0,30}?(\d{1,3}(?:[.,]\d{1,3})?)\s*(ct|cent|€|eur)/gi;
+        let mm;
+        while ((mm = mehrRx.exec(text)) !== null) {
+          let val = parseGermanNumber(mm[1]);
+          if (val === null) continue;
+          const unit = mm[2].toLowerCase();
+          if (unit.startsWith('c') || val > 1.5) val = Math.round((val / 100) * 1000) / 1000;
+          mehrMatches.push({ value: val, start: mm.index, end: mm.index + mm[0].length, excerpt: mm[0].trim() });
+        }
+
+        // Minderkilometererstattung
+        const minderMatches = [];
+        const minderRx = /(?:minderkilometer|minder-km|minder\s*km)[^\d\n]{0,30}?(\d{1,3}(?:[.,]\d{1,3})?)\s*(ct|cent|€|eur)/gi;
+        let md;
+        while ((md = minderRx.exec(text)) !== null) {
+          let val = parseGermanNumber(md[1]);
+          if (val === null) continue;
+          const unit = md[2].toLowerCase();
+          if (unit.startsWith('c') || val > 1.5) val = Math.round((val / 100) * 1000) / 1000;
+          minderMatches.push({ value: val, start: md.index, end: md.index + md[0].length, excerpt: md[0].trim() });
+        }
+
+        // Toleranzgrenze
+        const tolMatches = collectMatches([
+          /(?:toleranz(?:grenze)?|freigrenze|kulanztoleranz)[^\d\n]{0,25}?(\d{1,2}(?:\.\d{3})|\d{3,4})\s*km/i
+        ], (v) => v >= 0 && v <= 15000);
+
+        // Obergrenze Minderkilometer
+        const capMatches = collectMatches([
+          /(?:obergrenze|maximal(?:e)?\s*minderkilometer|minderkilometer[^.\n]{0,20}bis\s*zu)[^\d\n]{0,20}?(\d{1,2}(?:\.\d{3})|\d{3,5})\s*km/i
+        ], (v) => v >= 500 && v <= 50000);
+
+        // Wartung im Paket
+        let wartungField = createField(null, 'text', 'fehlt');
+        const wartungInkl = text.match(/(?:wartung(?:\s*(?:&|und)\s*verschleiß)?|service(?:-|\s*)paket)[^\n.]{0,30}(?:inklusive|inkl\.|enthalten|im\s*paket)/i);
+        const wartungExkl = text.match(/(?:ohne\s*wartung|wartung(?:\s*(?:&|und)\s*verschleiß)?[^\n.]{0,25}(?:nicht\s*enthalten|exklusive|optional))/i);
+        if (wartungInkl) {
+          wartungField = createField(true, 'text', 'gesichert', null, wartungInkl[0]);
+          marks.push({ fieldKey: 'wartungImPaket', start: wartungInkl.index, end: wartungInkl.index + wartungInkl[0].length, excerpt: wartungInkl[0] });
+        } else if (wartungExkl) {
+          wartungField = createField(false, 'text', 'gesichert', null, wartungExkl[0]);
+          marks.push({ fieldKey: 'wartungImPaket', start: wartungExkl.index, end: wartungExkl.index + wartungExkl[0].length, excerpt: wartungExkl[0] });
+        }
+
+        // Name/Quelle & Fahrzeug
+        const providerMatch = text.match(/\b(Nullleasing|Leasingmarkt|Mivodo|MeinAuto|Vehiculum|Sixt|ALD|Allane|Autohaus\s+[A-ZÄÖÜ][a-zäöüß]+)\b/i);
+        const carMatch = text.match(/\b((?:VW|Volkswagen|Škoda|Skoda|BMW|Audi|Mercedes(?:-Benz)?|Opel|Cupra|Seat|Hyundai|Kia|Tesla|Renault|Peugeot|Ford|Volvo|Polestar|MG|Dacia|Fiat|Toyota|Mazda|Mini)\s+[A-Za-z0-9ÄÖÜäöüß.\- ]{2,34})/);
+
+        const isElektro = /\b(elektro|kwh|bev|stromverbrauch|id\.\d|born|enyaq|model\s*[3y]|ioniq\s*[56]|ev\d)\b/i.test(text);
+
+        const offer = {
+          id: 'off-' + Date.now(),
+          name: providerMatch ? providerMatch[1] : 'Importiertes Angebot',
+          fahrzeug: carMatch ? carMatch[1].trim().split('\n')[0] : '',
+          antrieb: isElektro ? 'elektro' : 'verbrenner',
+          bruttolistenpreis: toField(blpMatches, 'bruttolistenpreis'),
+          laufzeit: toField(laufzeitMatches, 'laufzeit'),
+          kmProJahr: toField(kmMatches, 'kmProJahr'),
+          monatsrate: toField(rateMatches, 'monatsrate'),
+          sonderzahlung: toField(sonderMatches, 'sonderzahlung'),
+          ueberfuehrung: toField(ueberfMatches, 'ueberfuehrung'),
+          zulassung: toField(zulasMatches, 'zulassung'),
+          gebuehren: toField(gebMatches, 'gebuehren'),
+          weiterePflichtkosten: [],
+          mehrKmPreis: toField(mehrMatches, 'mehrKmPreis'),
+          minderKmErstattung: toField(minderMatches, 'minderKmErstattung'),
+          minderKmObergrenze: toField(capMatches, 'minderKmObergrenze'),
+          toleranzgrenze: toField(tolMatches, 'toleranzgrenze'),
+          wartungImPaket: wartungField,
+          hinweise: ''
+        };
+
+        return { offer, marks };
+      }
+
+      /* ======================================================================
+         8. PDF.JS & TESSERACT.JS DYNAMIC LOADERS (LOCAL BROWSER ONLY)
+         ====================================================================== */
+      function loadScript(src) {
+        return new Promise((resolve, reject) => {
+          const existing = document.querySelector(`script[src="${src}"]`);
+          if (existing) { resolve(); return; }
+          const s = document.createElement('script');
+          s.src = src;
+          s.async = true;
+          s.onload = () => resolve();
+          s.onerror = () => reject(new Error('Skript konnte nicht geladen werden: ' + src));
+          document.head.appendChild(s);
+        });
+      }
+
+      function setProgressRing(pct, statusText) {
+        const circle = document.getElementById('progressRingCircle');
+        const circumference = 2 * Math.PI * 20;
+        const offset = circumference - (Math.max(0, Math.min(100, pct)) / 100) * circumference;
+        circle.style.strokeDashoffset = String(offset);
+        document.getElementById('fileProgressStatus').textContent = statusText;
+      }
+
+      async function handleUploadedFile(file) {
+        if (!file) return;
+        const progressWrap = document.getElementById('fileProgressWrap');
+        const errBox = document.getElementById('fileErrorBox');
+        errBox.hidden = true;
+        progressWrap.hidden = false;
+        document.getElementById('fileProgressName').textContent = file.name;
+        setProgressRing(10, 'Datei wird lokal vorbereitet …');
+
+        try {
+          let extractedText = '';
+          let sourceKind = 'pdf';
+
+          if (file.type === 'application/pdf' || /\.pdf$/i.test(file.name)) {
+            sourceKind = 'pdf';
+            setProgressRing(25, 'Lade PDF-Bibliothek (pdf.js) …');
+            if (!window.pdfjsLib) {
+              await loadScript('https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js');
+            }
+            if (!window.pdfjsLib) throw new Error('pdf.js nicht erreichbar');
+            window.pdfjsLib.GlobalWorkerOptions.workerSrc = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
+
+            setProgressRing(45, 'Lese PDF-Seiten im Browser …');
+            const buffer = await file.arrayBuffer();
+            const pdf = await window.pdfjsLib.getDocument({ data: buffer }).promise;
+            const totalPages = Math.min(pdf.numPages, 12);
+            const parts = [];
+            for (let p = 1; p <= totalPages; p++) {
+              const page = await pdf.getPage(p);
+              const content = await page.getTextContent();
+              parts.push(content.items.map((i) => i.str).join(' '));
+              setProgressRing(45 + Math.round((p / totalPages) * 45), `Seite ${p} von ${totalPages} ausgelesen …`);
+            }
+            extractedText = parts.join('\n');
+            if (!extractedText.trim()) {
+              throw new Error('Das PDF enthält keinen auslesbaren Text (vermutlich ein reiner Scan). Bitte als Screenshot/Bild hochladen oder Text einfügen.');
+            }
+          } else if (file.type.startsWith('image/')) {
+            sourceKind = 'ocr';
+            setProgressRing(20, 'Lade OCR-Engine (Tesseract.js, Deutsch) …');
+            if (!window.Tesseract) {
+              await loadScript('https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js');
+            }
+            if (!window.Tesseract) throw new Error('Tesseract.js nicht erreichbar');
+
+            const result = await window.Tesseract.recognize(file, 'deu', {
+              logger: (m) => {
+                if (m.status === 'recognizing text') {
+                  setProgressRing(35 + Math.round((m.progress || 0) * 60), `Texterkennung (Deutsch): ${Math.round((m.progress || 0) * 100)} %`);
+                } else if (m.status) {
+                  setProgressRing(30, 'Sprachmodell wird geladen …');
+                }
+              }
+            });
+            extractedText = (result && result.data && result.data.text) ? result.data.text : '';
+            if (!extractedText.trim()) {
+              throw new Error('Im Bild konnte kein Text erkannt werden.');
+            }
+          } else {
+            throw new Error('Nicht unterstütztes Dateiformat. Bitte PDF, PNG oder JPG verwenden.');
+          }
+
+          setProgressRing(100, 'Abgeschlossen – öffne Prüfansicht …');
+          const { offer, marks } = parseLeasingText(extractedText);
+          // Tag recognized fields with pdf/ocr source
+          tagOfferSource(offer, sourceKind);
+          closeModal('importModal');
+          openReviewModal({
+            mode: 'add',
+            offerIndex: null,
+            offer,
+            rawText: extractedText,
+            marks,
+            methodLabel: sourceKind === 'pdf' ? 'PDF-Text (lokal)' : 'OCR Deutsch (lokal)'
+          });
+        } catch (err) {
+          progressWrap.hidden = true;
+          errBox.hidden = false;
+          document.getElementById('fileErrorTitle').textContent = 'Auslesen nicht möglich';
+          document.getElementById('fileErrorMsg').textContent =
+            (err && err.message ? err.message + ' ' : '') +
+            'Falls eine Bibliothek offline oder blockiert ist, kannst du den Text direkt kopieren und einfügen.';
+        }
+      }
+
+      function tagOfferSource(offer, sourceKind) {
+        const keys = ['bruttolistenpreis', 'laufzeit', 'kmProJahr', 'monatsrate', 'sonderzahlung', 'ueberfuehrung', 'zulassung', 'gebuehren', 'mehrKmPreis', 'minderKmErstattung', 'minderKmObergrenze', 'toleranzgrenze', 'wartungImPaket'];
+        for (const k of keys) {
+          if (offer[k] && offer[k].status !== 'fehlt') {
+            offer[k].quelle = sourceKind;
+          }
+        }
+      }
+
+      /* ======================================================================
+         9. OPTIONAL AI EXTRACTION (OWN API KEY IN LOCALSTORAGE)
+         ====================================================================== */
+      function getApiKey() {
+        try { return localStorage.getItem(STORAGE_APIKEY_KEY) || ''; } catch (_) { return ''; }
+      }
+
+      function requestAiExtraction(rawText, targetMode) {
+        const trimmed = String(rawText || '').trim();
+        if (!trimmed) {
+          openModal('settingsModal');
+          return;
+        }
+        const key = getApiKey();
+        if (!key) {
+          openModal('settingsModal');
+          return;
+        }
+        pendingAiText = trimmed;
+        pendingAiTarget = targetMode;
+        document.getElementById('aiConsentPreview').textContent = trimmed.slice(0, 4000) + (trimmed.length > 4000 ? '\n…' : '');
+        document.getElementById('aiConsentStatus').textContent = '';
+        openModal('aiConsentModal');
+      }
+
+      async function executeAiExtraction() {
+        const key = getApiKey();
+        const statusEl = document.getElementById('aiConsentStatus');
+        const btn = document.getElementById('confirmAiSendBtn');
+        if (!key) {
+          statusEl.textContent = 'Kein API-Schlüssel hinterlegt.';
+          return;
+        }
+
+        btn.disabled = true;
+        statusEl.textContent = 'Sende extrahierten Text an Gemini API …';
+
+        const prompt = `Extrahiere aus dem folgenden deutschen Leasingangebot alle vorhandenen Werte als reines JSON-Objekt mit exakt diesen Feldern (verwende null, wenn ein Wert nicht im Text steht; Preise in Euro, Mehr-/Minderkilometer in Euro pro km, z. B. 12 ct/km = 0.12):
+{
+  "name": string | null,
+  "fahrzeug": string | null,
+  "antrieb": "verbrenner" | "elektro" | "hybrid",
+  "bruttolistenpreis": number | null,
+  "laufzeit": number | null,
+  "kmProJahr": number | null,
+  "monatsrate": number | null,
+  "sonderzahlung": number | null,
+  "ueberfuehrung": number | null,
+  "zulassung": number | null,
+  "gebuehren": number | null,
+  "mehrKmPreis": number | null,
+  "minderKmErstattung": number | null,
+  "minderKmObergrenze": number | null,
+  "toleranzgrenze": number | null,
+  "wartungImPaket": boolean | null,
+  "hinweise": string | null
+}
+
+Angebotstext:
+"""
+${pendingAiText.slice(0, 12000)}
+"""`;
+
+        try {
+          const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${encodeURIComponent(key)}`, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+              contents: [{ parts: [{ text: prompt }] }],
+              generationConfig: {
+                responseMimeType: 'application/json',
+                temperature: 0.1
+              }
+            })
+          });
+
+          if (!res.ok) {
+            throw new Error(`API-Antwort ${res.status}`);
+          }
+          const data = await res.json();
+          const jsonText = data?.candidates?.[0]?.content?.parts?.[0]?.text;
+          if (!jsonText) throw new Error('Leere KI-Antwort');
+          const parsed = JSON.parse(jsonText);
+
+          const baseOffer = pendingAiTarget === 'review' && activeReviewDraft
+            ? structuredCloneSafe(activeReviewDraft.offer)
+            : createEmptyOffer();
+
+          if (parsed.name) baseOffer.name = String(parsed.name);
+          if (parsed.fahrzeug) baseOffer.fahrzeug = String(parsed.fahrzeug);
+          if (['verbrenner', 'elektro', 'hybrid'].includes(parsed.antrieb)) baseOffer.antrieb = parsed.antrieb;
+          if (parsed.hinweise) baseOffer.hinweise = String(parsed.hinweise);
+
+          const numKeys = ['bruttolistenpreis', 'laufzeit', 'kmProJahr', 'monatsrate', 'sonderzahlung', 'ueberfuehrung', 'zulassung', 'gebuehren', 'mehrKmPreis', 'minderKmErstattung', 'minderKmObergrenze', 'toleranzgrenze'];
+          for (const k of numKeys) {
+            if (typeof parsed[k] === 'number' && Number.isFinite(parsed[k])) {
+              baseOffer[k] = createField(parsed[k], 'ki', 'gesichert');
+            }
+          }
+          if (typeof parsed.wartungImPaket === 'boolean') {
+            baseOffer.wartungImPaket = createField(parsed.wartungImPaket, 'ki', 'gesichert');
+          }
+
+          closeModal('aiConsentModal');
+          closeModal('importModal');
+          openReviewModal({
+            mode: pendingAiTarget === 'review' && activeReviewDraft ? activeReviewDraft.mode : 'add',
+            offerIndex: pendingAiTarget === 'review' && activeReviewDraft ? activeReviewDraft.offerIndex : null,
+            offer: baseOffer,
+            rawText: pendingAiText,
+            marks: [],
+            methodLabel: 'KI-Extraktion (Prüfansicht)'
+          });
+        } catch (err) {
+          statusEl.textContent = 'Fehler beim KI-Auslesen: ' + (err && err.message ? err.message : 'Unbekannt') + '. Bitte Schlüssel oder Netzverbindung prüfen.';
+        } finally {
+          btn.disabled = false;
+        }
+      }
+
+      function createEmptyOffer() {
+        return {
+          id: 'off-' + Date.now(),
+          name: 'Neues Angebot',
+          fahrzeug: '',
+          antrieb: 'verbrenner',
+          bruttolistenpreis: createField(null, 'manuell', 'fehlt'),
+          laufzeit: createField(36, 'manuell', 'unsicher'),
+          kmProJahr: createField(10000, 'manuell', 'unsicher'),
+          monatsrate: createField(null, 'manuell', 'fehlt'),
+          sonderzahlung: createField(0, 'manuell', 'unsicher'),
+          ueberfuehrung: createField(null, 'manuell', 'fehlt'),
+          zulassung: createField(null, 'manuell', 'fehlt'),
+          gebuehren: createField(0, 'manuell', 'unsicher'),
+          weiterePflichtkosten: [],
+          mehrKmPreis: createField(null, 'manuell', 'fehlt'),
+          minderKmErstattung: createField(null, 'manuell', 'fehlt'),
+          minderKmObergrenze: createField(null, 'manuell', 'fehlt'),
+          toleranzgrenze: createField(2500, 'manuell', 'unsicher'),
+          wartungImPaket: createField(false, 'manuell', 'unsicher'),
+          hinweise: ''
+        };
+      }
+
+      /* ======================================================================
+         10. MODAL MANAGEMENT
+         ====================================================================== */
+      function openModal(id) {
+        const el = document.getElementById(id);
+        if (!el) return;
+        el.classList.add('open');
+        const firstFocusable = el.querySelector('button, input, textarea, select');
+        if (firstFocusable) setTimeout(() => firstFocusable.focus(), 40);
+      }
+
+      function closeModal(id) {
+        const el = document.getElementById(id);
+        if (!el) return;
+        el.classList.remove('open');
+      }
+
+      document.querySelectorAll('.modal-backdrop').forEach((backdrop) => {
+        backdrop.addEventListener('click', (e) => {
+          if (e.target === backdrop) closeModal(backdrop.id);
+        });
+      });
+
+      document.querySelectorAll('[data-close]').forEach((btn) => {
+        btn.addEventListener('click', () => closeModal(btn.getAttribute('data-close')));
+      });
+
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') {
+          const openModals = Array.from(document.querySelectorAll('.modal-backdrop.open'));
+          if (openModals.length) {
+            closeModal(openModals[openModals.length - 1].id);
+          }
+        }
+      });
+
+      /* ======================================================================
+         11. REVIEW & EDITOR MODAL (Prüfansicht)
+         ====================================================================== */
+      const REVIEW_SCHEMA = [
+        { key: 'monatsrate', label: 'Monatsrate (€)', type: 'number', step: '0.01', hint: 'Brutto-Leasingrate pro Monat' },
+        { key: 'laufzeit', label: 'Laufzeit (Monate)', type: 'number', step: '1', hint: 'Üblich: 12 bis 60 Monate' },
+        { key: 'kmProJahr', label: 'Kilometer pro Jahr', type: 'number', step: '500', hint: 'Vertragliche Freikilometer p. a.' },
+        { key: 'sonderzahlung', label: 'Sonderzahlung (€)', type: 'number', step: '1', hint: 'Einmalige Anzahlung zu Beginn' },
+        { key: 'ueberfuehrung', label: 'Überführung (€)', type: 'number', step: '1', hint: 'Transport / Werksabholung' },
+        { key: 'zulassung', label: 'Zulassung (€)', type: 'number', step: '1', hint: 'Anmeldung & Kennzeichen' },
+        { key: 'gebuehren', label: 'Bearbeitungs- / Bereitstellungsgebühr (€)', type: 'number', step: '1', hint: 'Vertrags- oder Auslieferungsgebühr' },
+        { key: 'bruttolistenpreis', label: 'Bruttolistenpreis (€)', type: 'number', step: '1', hint: 'Für Berechnung des Leasingfaktors' },
+        { key: 'mehrKmPreis', label: 'Preis je Mehrkilometer (€/km)', type: 'number', step: '0.001', hint: 'z. B. 0,15 für 15 ct/km' },
+        { key: 'minderKmErstattung', label: 'Erstattung je Minderkilometer (€/km)', type: 'number', step: '0.001', hint: 'z. B. 0,06 für 6 ct/km' },
+        { key: 'minderKmObergrenze', label: 'Obergrenze Minderkilometer (km)', type: 'number', step: '500', hint: 'Max. erstattete Minderkilometer gesamt' },
+        { key: 'toleranzgrenze', label: 'Toleranzgrenze (km)', type: 'number', step: '500', hint: 'Freikilometer-Toleranz bei Rückgabe' },
+        { key: 'wartungImPaket', label: 'Wartung / Verschleiß im Paket', type: 'boolean', hint: 'Wenn enthalten, entfällt globale Wartungspauschale' }
+      ];
+
+      function highlightTextWithMarks(rawText, marks, activeFieldKey) {
+        if (!rawText) return '<span style="color:var(--text-tertiary);">Kein Quelltext vorhanden (manuelle Bearbeitung).</span>';
+        if (!marks || !marks.length) return escapeHtml(rawText);
+
+        const sorted = [...marks].sort((a, b) => a.start - b.start);
+        let html = '';
+        let cursor = 0;
+        for (const mk of sorted) {
+          if (mk.start < cursor) continue;
+          html += escapeHtml(rawText.slice(cursor, mk.start));
+          const activeClass = mk.fieldKey === activeFieldKey ? 'active-mark' : '';
+          html += `<mark data-mark-field="${escapeHtml(mk.fieldKey)}" class="${activeClass}">${escapeHtml(rawText.slice(mk.start, mk.end))}</mark>`;
+          cursor = mk.end;
+        }
+        html += escapeHtml(rawText.slice(cursor));
+        return html;
+      }
+
+      function openReviewModal(draft, focusFieldKey = null) {
+        activeReviewDraft = structuredCloneSafe(draft);
+        const body = document.getElementById('reviewModalBody');
+        const hasText = Boolean(activeReviewDraft.rawText && activeReviewDraft.rawText.trim());
+        document.getElementById('reviewModalTitle').textContent = activeReviewDraft.mode === 'edit' ? 'Angebot bearbeiten & prüfen' : 'Prüfansicht: Erkannte Werte bestätigen';
+        document.getElementById('reviewModalSub').textContent = `${activeReviewDraft.methodLabel || 'Manuell'} · Nichts wird ohne Bestätigung übernommen.`;
+        document.getElementById('reviewRunAiBtn').hidden = !hasText;
+
+        const o = activeReviewDraft.offer;
+
+        const metaHtml = `
+          <div class="review-row" style="animation-delay:0ms;">
+            <div class="form-grid">
+              <div class="field">
+                <label class="field-label" for="revName">Name / Quelle</label>
+                <input class="input" id="revName" type="text" value="${escapeHtml(o.name)}" />
+              </div>
+              <div class="field">
+                <label class="field-label" for="revCar">Fahrzeug</label>
+                <input class="input" id="revCar" type="text" value="${escapeHtml(o.fahrzeug)}" placeholder="z. B. VW Golf 1.5 eTSI" />
+              </div>
+              <div class="field">
+                <label class="field-label" for="revAntrieb">Antrieb</label>
+                <select class="select" id="revAntrieb">
+                  <option value="verbrenner" ${o.antrieb === 'verbrenner' ? 'selected' : ''}>Verbrenner</option>
+                  <option value="hybrid" ${o.antrieb === 'hybrid' ? 'selected' : ''}>Hybrid</option>
+                  <option value="elektro" ${o.antrieb === 'elektro' ? 'selected' : ''}>Elektro (E-Auto)</option>
+                </select>
+              </div>
+            </div>
+          </div>
+        `;
+
+        const fieldsHtml = REVIEW_SCHEMA.map((cfg, idx) => {
+          const f = o[cfg.key] || createField(null, 'manuell', 'fehlt');
+          const statusCls = f.status === 'gesichert' ? 'status-text-ok' : (f.status === 'unsicher' ? 'status-text-warn' : 'status-text-bad');
+
+          let inputHtml = '';
+          if (cfg.type === 'boolean') {
+            inputHtml = `
+              <select class="select rev-input" data-key="${cfg.key}" id="revField_${cfg.key}">
+                <option value="null" ${f.value === null ? 'selected' : ''}>Unbekannt / Fehlt</option>
+                <option value="true" ${f.value === true ? 'selected' : ''}>Ja, im Paket enthalten</option>
+                <option value="false" ${f.value === false ? 'selected' : ''}>Nein, nicht enthalten</option>
+              </select>
+            `;
+          } else {
+            const valStr = (f.value !== null && f.value !== undefined) ? String(f.value) : '';
+            inputHtml = `<input class="input num rev-input" data-key="${cfg.key}" id="revField_${cfg.key}" type="number" step="${cfg.step}" value="${escapeHtml(valStr)}" placeholder="Fehlt" />`;
+          }
+
+          let candidatesHtml = '';
+          if (f.candidates && f.candidates.length > 1) {
+            candidatesHtml = `
+              <div class="candidates-row">
+                <span>Mehrdeutig erkannt – bitte auswählen:</span>
+                ${f.candidates.map((c) => `<button type="button" class="candidate-btn" data-pick-key="${cfg.key}" data-pick-val="${escapeHtml(c.value)}">${escapeHtml(c.label)}</button>`).join('')}
+              </div>
+            `;
+          }
+
+          return `
+            <div class="review-row" data-review-row="${cfg.key}" style="animation-delay:${Math.min(idx * 25, 240)}ms;">
+              <div class="review-row-head">
+                <label class="field-label" for="revField_${cfg.key}">${escapeHtml(cfg.label)}</label>
+                <div class="review-row-meta">
+                  <span>Quelle: <strong>${escapeHtml(SOURCE_LABELS[f.quelle] || f.quelle)}</strong></span>
+                  <span aria-hidden="true">·</span>
+                  <span class="${statusCls}" data-status-badge="${cfg.key}">${escapeHtml(STATUS_LABELS[f.status] || f.status)}</span>
+                </div>
+              </div>
+              <div class="review-row-inputs">
+                ${inputHtml}
+                <select class="select rev-status" data-status-key="${cfg.key}" aria-label="Status für ${escapeHtml(cfg.label)}" style="width:auto;min-width:130px;">
+                  <option value="gesichert" ${f.status === 'gesichert' ? 'selected' : ''}>Gesichert</option>
+                  <option value="unsicher" ${f.status === 'unsicher' ? 'selected' : ''}>Unsicher</option>
+                  <option value="fehlt" ${f.status === 'fehlt' ? 'selected' : ''}>Fehlt</option>
+                </select>
+              </div>
+              ${candidatesHtml}
+              <span class="field-hint">${escapeHtml(cfg.hint)}</span>
+            </div>
+          `;
+        }).join('');
+
+        // Weitere Pflichtkosten
+        const extraRows = (o.weiterePflichtkosten || []).map((item, i) => `
+          <div style="display:grid;grid-template-columns:1.4fr 1fr auto;gap:8px;align-items:center;" data-extra-idx="${i}">
+            <input type="text" class="input extra-label" value="${escapeHtml(item.label)}" placeholder="z. B. Überführungspaket" />
+            <input type="number" step="1" class="input num extra-betrag" value="${item.betrag ?? ''}" placeholder="Betrag (€)" />
+            <button type="button" class="btn btn-ghost btn-icon remove-extra-btn" data-extra-idx="${i}" aria-label="Position entfernen">
+              <svg class="icon" viewBox="0 0 24 24"><path d="M18 6L6 18M6 6l12 12"></path></svg>
+            </button>
+          </div>
+        `).join('');
+
+        const extrasSection = `
+          <div class="review-row">
+            <div class="review-row-head">
+              <span class="field-label">Weitere Pflichtkosten (Freitext + Betrag)</span>
+              <button type="button" class="mini-btn" id="addExtraCostBtn">+ Position</button>
+            </div>
+            <div id="extraCostsList" style="display:flex;flex-direction:column;gap:8px;">
+              ${extraRows || '<span class="field-hint">Keine weiteren Pflichtkosten eingetragen.</span>'}
+            </div>
+            <div class="field" style="margin-top:8px;">
+              <label class="field-label" for="revHinweise">Hinweise zum Angebot</label>
+              <input class="input" id="revHinweise" type="text" value="${escapeHtml(o.hinweise)}" placeholder="z. B. Aktion gültig bis Monatsende" />
+            </div>
+          </div>
+        `;
+
+        if (hasText) {
+          body.innerHTML = `
+            <div class="review-split">
+              <div>
+                <div class="field-label" style="margin-bottom:8px;">Ausgelesener Text (Fundstellen markiert)</div>
+                <div class="review-doc-pane" id="reviewDocPane">${highlightTextWithMarks(activeReviewDraft.rawText, activeReviewDraft.marks, focusFieldKey)}</div>
+              </div>
+              <div class="review-fields">
+                ${metaHtml}
+                ${fieldsHtml}
+                ${extrasSection}
+              </div>
+            </div>
+          `;
+        } else {
+          body.innerHTML = `<div class="review-fields">${metaHtml}${fieldsHtml}${extrasSection}</div>`;
+        }
+
+        wireReviewEvents(focusFieldKey);
+        openModal('reviewModal');
+
+        if (focusFieldKey) {
+          setTimeout(() => {
+            const target = document.getElementById('revField_' + focusFieldKey);
+            if (target) target.focus();
+          }, 80);
+        }
+      }
+
+      function wireReviewEvents(focusFieldKey) {
+        const o = activeReviewDraft.offer;
+
+        document.getElementById('revName').addEventListener('input', (e) => { o.name = e.target.value; });
+        document.getElementById('revCar').addEventListener('input', (e) => { o.fahrzeug = e.target.value; });
+        document.getElementById('revAntrieb').addEventListener('change', (e) => { o.antrieb = e.target.value; });
+        document.getElementById('revHinweise').addEventListener('input', (e) => { o.hinweise = e.target.value; });
+
+        document.querySelectorAll('.rev-input').forEach((inp) => {
+          const key = inp.getAttribute('data-key');
+          inp.addEventListener('focus', () => {
+            const pane = document.getElementById('reviewDocPane');
+            if (!pane) return;
+            pane.querySelectorAll('mark').forEach((m) => m.classList.remove('active-mark'));
+            const matchMark = pane.querySelector(`mark[data-mark-field="${key}"]`);
+            if (matchMark) {
+              matchMark.classList.add('active-mark');
+              matchMark.scrollIntoView({ behavior: 'smooth', block: 'center' });
+            }
+          });
+          inp.addEventListener('input', () => {
+            let val;
+            if (inp.tagName === 'SELECT') {
+              val = inp.value === 'null' ? null : (inp.value === 'true');
+            } else {
+              val = inp.value === '' ? null : parseFloat(inp.value);
+            }
+            const nextStatus = val === null || Number.isNaN(val) ? 'fehlt' : 'gesichert';
+            o[key] = createField(Number.isNaN(val) ? null : val, 'manuell', nextStatus);
+            const stSel = document.querySelector(`.rev-status[data-status-key="${key}"]`);
+            if (stSel) stSel.value = nextStatus;
+            updateStatusBadge(key, nextStatus);
+          });
+        });
+
+        document.querySelectorAll('.rev-status').forEach((sel) => {
+          const key = sel.getAttribute('data-status-key');
+          sel.addEventListener('change', () => {
+            if (!o[key]) o[key] = createField(null, 'manuell', sel.value);
+            o[key].status = sel.value;
+            if (sel.value === 'fehlt') {
+              o[key].value = null;
+              const inp = document.getElementById('revField_' + key);
+              if (inp) inp.value = inp.tagName === 'SELECT' ? 'null' : '';
+            }
+            updateStatusBadge(key, sel.value);
+          });
+        });
+
+        document.querySelectorAll('.candidate-btn').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            const key = btn.getAttribute('data-pick-key');
+            const val = parseFloat(btn.getAttribute('data-pick-val'));
+            const inp = document.getElementById('revField_' + key);
+            if (inp) inp.value = String(val);
+            o[key] = createField(val, o[key]?.quelle || 'text', 'gesichert');
+            const stSel = document.querySelector(`.rev-status[data-status-key="${key}"]`);
+            if (stSel) stSel.value = 'gesichert';
+            updateStatusBadge(key, 'gesichert');
+          });
+        });
+
+        const addExtraBtn = document.getElementById('addExtraCostBtn');
+        if (addExtraBtn) {
+          addExtraBtn.addEventListener('click', () => {
+            syncExtraCosts();
+            o.weiterePflichtkosten.push({ id: 'wp-' + Date.now(), label: '', betrag: 0, quelle: 'manuell', status: 'gesichert' });
+            openReviewModal(activeReviewDraft);
+          });
+        }
+
+        document.querySelectorAll('.remove-extra-btn').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            syncExtraCosts();
+            const idx = parseInt(btn.getAttribute('data-extra-idx'), 10);
+            o.weiterePflichtkosten.splice(idx, 1);
+            openReviewModal(activeReviewDraft);
+          });
+        });
+      }
+
+      function syncExtraCosts() {
+        if (!activeReviewDraft) return;
+        const rows = document.querySelectorAll('#extraCostsList [data-extra-idx]');
+        const list = [];
+        rows.forEach((row, i) => {
+          const label = row.querySelector('.extra-label')?.value?.trim() || '';
+          const rawBetrag = row.querySelector('.extra-betrag')?.value;
+          const betrag = rawBetrag === '' ? null : parseFloat(rawBetrag);
+          if (label || betrag !== null) {
+            list.push({
+              id: 'wp-' + Date.now() + '-' + i,
+              label: label || 'Weitere Pflichtkosten',
+              betrag: Number.isFinite(betrag) ? betrag : 0,
+              quelle: 'manuell',
+              status: Number.isFinite(betrag) ? 'gesichert' : 'fehlt'
+            });
+          }
+        });
+        activeReviewDraft.offer.weiterePflichtkosten = list;
+      }
+
+      function updateStatusBadge(key, status) {
+        const badge = document.querySelector(`[data-status-badge="${key}"]`);
+        if (!badge) return;
+        badge.className = status === 'gesichert' ? 'status-text-ok' : (status === 'unsicher' ? 'status-text-warn' : 'status-text-bad');
+        badge.textContent = STATUS_LABELS[status] || status;
+      }
+
+      document.getElementById('confirmReviewBtn').addEventListener('click', () => {
+        if (!activeReviewDraft) return;
+        syncExtraCosts();
+        const o = activeReviewDraft.offer;
+        if (!o.name || !o.name.trim()) o.name = 'Angebot ' + (state.offers.length + 1);
+        if (activeReviewDraft.mode === 'edit' && activeReviewDraft.offerIndex !== null) {
+          state.offers[activeReviewDraft.offerIndex] = o;
+        } else {
+          if (state.offers.length >= MAX_OFFERS) {
+            state.offers[MAX_OFFERS - 1] = o;
+          } else {
+            state.offers.push(o);
+          }
+        }
+        saveState();
+        closeModal('reviewModal');
+        renderAll();
+      });
+
+      document.getElementById('reviewRunAiBtn').addEventListener('click', () => {
+        if (activeReviewDraft && activeReviewDraft.rawText) {
+          requestAiExtraction(activeReviewDraft.rawText, 'review');
+        }
+      });
+
+      /* ======================================================================
+         12. GLOBALE ANNAHMEN MODAL
+         ====================================================================== */
+      function openGlobalsModal() {
+        const g = state.globals;
+        const body = document.getElementById('globalsModalBody');
+        body.innerHTML = `
+          <div class="form-grid">
+            <div class="field">
+              <label class="field-label" for="gKmJahr">Erwartete Jahreskilometer (Plan)</label>
+              <input class="input num" id="gKmJahr" type="number" step="500" min="0" value="${g.erwarteteKmProJahr}" />
+              <span class="field-hint">Tatsächliche Fahrleistung pro Jahr</span>
+            </div>
+            <div class="field">
+              <label class="field-label" for="gVollkasko">Vollkasko pro Jahr (€)</label>
+              <input class="input num" id="gVollkasko" type="number" step="10" min="0" value="${g.vollkaskoProJahr}" />
+              <span class="field-hint">Separat vom Nutzer angegeben, nicht aus Angebot gelesen</span>
+            </div>
+            <div class="field">
+              <label class="field-label" for="gTeilkasko">Teilkasko / Haftpflicht Zusatz (€/Jahr)</label>
+              <input class="input num" id="gTeilkasko" type="number" step="10" min="0" value="${g.teilkaskoHaftpflichtProJahr}" />
+              <span class="field-hint">Optional, falls nicht in Vollkasko enthalten</span>
+            </div>
+            <div class="field">
+              <label class="field-label" for="gSelbstbet">Selbstbeteiligung (€)</label>
+              <input class="input num" id="gSelbstbet" type="number" step="50" min="0" value="${g.selbstbeteiligung}" />
+              <span class="field-hint">Hinweis für Schaden-/Rückgaberisiko</span>
+            </div>
+            <div class="field">
+              <label class="field-label" for="gSteuer">Kfz-Steuer pro Jahr (€)</label>
+              <input class="input num" id="gSteuer" type="number" step="10" min="0" value="${g.kfzSteuerProJahr}" />
+              <label class="checkbox-row">
+                <input type="checkbox" id="gSteuerSchaetzung" ${g.kfzSteuerIstSchaetzung ? 'checked' : ''} />
+                <span>Schätzwert (E-Autos automatisch 0 €)</span>
+              </label>
+            </div>
+            <div class="field">
+              <label class="field-label" for="gWartung">Wartung &amp; Verschleißteile (€/Jahr)</label>
+              <input class="input num" id="gWartung" type="number" step="10" min="0" value="${g.wartungProJahr}" />
+              <span class="field-hint">Entfällt bei Angeboten mit Wartungspaket</span>
+            </div>
+            <div class="field">
+              <label class="field-label" for="gReifen">Reifen (€/Jahr)</label>
+              <input class="input num" id="gReifen" type="number" step="10" min="0" value="${g.reifenProJahr}" />
+              <span class="field-hint">Anteilige Kosten für Allwetter-/Winterreifen</span>
+            </div>
+            <div class="field">
+              <label class="field-label" for="gMinderwert">Erwarteter Minderwert (Rückgabe)</label>
+              <select class="select" id="gMinderwert">
+                <option value="gering" ${g.minderwertSzenario === 'gering' ? 'selected' : ''}>Gering (0 €)</option>
+                <option value="normal" ${g.minderwertSzenario === 'normal' ? 'selected' : ''}>Normal (450 €)</option>
+                <option value="hoch" ${g.minderwertSzenario === 'hoch' ? 'selected' : ''}>Hoch (1.200 €)</option>
+              </select>
+            </div>
+          </div>
+
+          <hr style="border:none;border-top:1px solid var(--border-hairline);margin:var(--sp-5) 0;" />
+
+          <label class="checkbox-row" style="margin-bottom:var(--sp-3);">
+            <input type="checkbox" id="gEnergieAktiv" ${g.energieAktiv ? 'checked' : ''} />
+            <strong>Energie- &amp; Kraftstoffkosten in Gesamtkosten einrechnen (optional)</strong>
+          </label>
+
+          <div class="form-grid" id="gEnergieFields" style="${g.energieAktiv ? '' : 'opacity:0.55;'}">
+            <div class="field">
+              <label class="field-label" for="gVerbVerbrauch">Verbrenner: l / 100 km</label>
+              <input class="input num" id="gVerbVerbrauch" type="number" step="0.1" min="0" value="${g.verbrennerVerbrauch}" />
+            </div>
+            <div class="field">
+              <label class="field-label" for="gVerbPreis">Kraftstoffpreis (€ / l)</label>
+              <input class="input num" id="gVerbPreis" type="number" step="0.01" min="0" value="${g.verbrennerPreis}" />
+            </div>
+            <div class="field">
+              <label class="field-label" for="gElekVerbrauch">E-Auto: kWh / 100 km</label>
+              <input class="input num" id="gElekVerbrauch" type="number" step="0.5" min="0" value="${g.elektroVerbrauch}" />
+            </div>
+            <div class="field">
+              <label class="field-label" for="gElekPreis">Strompreis (€ / kWh)</label>
+              <input class="input num" id="gElekPreis" type="number" step="0.01" min="0" value="${g.elektroPreis}" />
+            </div>
+          </div>
+        `;
+
+        const bindNum = (id, key) => {
+          document.getElementById(id).addEventListener('input', (e) => {
+            const v = parseFloat(e.target.value);
+            state.globals[key] = Number.isFinite(v) && v >= 0 ? v : 0;
+            saveState();
+            renderAll();
+          });
+        };
+
+        bindNum('gKmJahr', 'erwarteteKmProJahr');
+        bindNum('gVollkasko', 'vollkaskoProJahr');
+        bindNum('gTeilkasko', 'teilkaskoHaftpflichtProJahr');
+        bindNum('gSelbstbet', 'selbstbeteiligung');
+        bindNum('gSteuer', 'kfzSteuerProJahr');
+        bindNum('gWartung', 'wartungProJahr');
+        bindNum('gReifen', 'reifenProJahr');
+        bindNum('gVerbVerbrauch', 'verbrennerVerbrauch');
+        bindNum('gVerbPreis', 'verbrennerPreis');
+        bindNum('gElekVerbrauch', 'elektroVerbrauch');
+        bindNum('gElekPreis', 'elektroPreis');
+
+        document.getElementById('gSteuerSchaetzung').addEventListener('change', (e) => {
+          state.globals.kfzSteuerIstSchaetzung = e.target.checked;
+          saveState();
+          renderAll();
+        });
+
+        document.getElementById('gMinderwert').addEventListener('change', (e) => {
+          state.globals.minderwertSzenario = e.target.value;
+          saveState();
+          renderAll();
+        });
+
+        document.getElementById('gEnergieAktiv').addEventListener('change', (e) => {
+          state.globals.energieAktiv = e.target.checked;
+          document.getElementById('gEnergieFields').style.opacity = e.target.checked ? '1' : '0.55';
+          saveState();
+          renderAll();
+        });
+
+        openModal('globalsModal');
+      }
+
+      /* ======================================================================
+         13. FORMULA INFO-SHEET („So wird das berechnet“)
+         ====================================================================== */
+      function openFormulaModal(rowKey, rowLabel) {
+        const g = state.globals;
+        const descriptions = {
+          total: {
+            formula: 'Gesamtkosten = Einmalig + Laufend + Versicherung + Steuer + Wartung + Reifen + Energie + Mehrkilometer − Minderkilometer + Minderwert',
+            note: 'Bei fehlenden Werten wird zusätzlich eine konservative Best-/Worst-Case-Spanne ausgewiesen.'
+          },
+          effMonthly: {
+            formula: 'Effektive Monatskosten = Gesamtkosten ÷ Laufzeit (Monate)',
+            note: 'Verteilt alle Einmal-, Rückgabe- und Betriebskosten gleichmäßig auf jeden Nutzungsmonat.'
+          },
+          costPerKm: {
+            formula: 'Kosten pro km = Gesamtkosten ÷ (Effektive Jahreskilometer × Laufzeit in Jahren)',
+            note: 'Bei 0 km Fahrleistung nicht definiert.'
+          },
+          leasingFactor: {
+            formula: 'Leasingfaktor = (Monatsrate + Sonderzahlung ÷ Laufzeit) ÷ Bruttolistenpreis × 100',
+            note: 'Standard-Branchenkennzahl ohne Überführung/Versicherung; dient als schnelle Einordnung der reinen Leasingkondition.'
+          },
+          einmalig: {
+            formula: 'Einmalig = Sonderzahlung + Überführung + Zulassung + Gebühren + Weitere Pflichtkosten',
+            note: 'Fällt zu Vertragsbeginn an.'
+          },
+          laufend: {
+            formula: 'Laufende Leasingkosten = Monatsrate × Laufzeit',
+            note: 'Reine Summe der monatlichen Leasingraten.'
+          },
+          versicherung: {
+            formula: 'Versicherung = (Vollkasko/Jahr + Teilkasko/Haftpflicht/Jahr) × (Laufzeit ÷ 12)',
+            note: `Wird separat aus deinen globalen Annahmen berechnet (Selbstbeteiligung: ${formatEuro(g.selbstbeteiligung)}).`
+          },
+          steuer: {
+            formula: 'Kfz-Steuer = Steuersatz/Jahr × (Laufzeit ÷ 12)',
+            note: g.kfzSteuerIstSchaetzung ? 'Schätzwert aktiv: E-Autos werden automatisch mit 0 € angesetzt.' : 'Manueller Steuersatz gilt für alle Fahrzeuge.'
+          },
+          wartung: {
+            formula: 'Wartung = Wartungspauschale/Jahr × (Laufzeit ÷ 12) (0 € wenn im Paket enthalten)',
+            note: 'Verhindert Doppelzählung bei Service-Inklusivangeboten.'
+          },
+          reifen: {
+            formula: 'Reifen = Reifenpauschale/Jahr × (Laufzeit ÷ 12)',
+            note: 'Anteilige Kosten für Verschleiß bzw. Saisonbereifung.'
+          },
+          energie: {
+            formula: 'Energie = (Gesamtfahrleistung ÷ 100) × Verbrauch × Energiepreis',
+            note: g.energieAktiv ? 'Getrennt berechnet für Verbrenner (l/100 km) und E-Auto (kWh/100 km).' : 'Aktuell in den globalen Annahmen deaktiviert (0 €).'
+          },
+          rueckgabe: {
+            formula: 'Rückgabe = Mehrkilometerkosten − Minderkilometererstattung + Erwarteter Minderwert',
+            note: 'Berücksichtigt Toleranzgrenze (Freikilometer) sowie die maximale Erstattungsobergrenze für Minderkilometer.'
+          }
+        };
+
+        const info = descriptions[rowKey] || {
+          formula: `${rowLabel} laut Angebotseingabe bzw. globaler Annahme`,
+          note: 'Alle Werte können jederzeit per Klick angepasst werden.'
+        };
+
+        const rowsHtml = state.offers.map((offer) => {
+          const m = computeOfferMetrics(offer);
+          let detail = '';
+          if (m.coreMissing) {
+            detail = 'Unvollständig – Monatsrate oder Laufzeit fehlt.';
+          } else if (rowKey === 'total') {
+            detail = `${formatEuro(m.einmalig)} + ${formatEuro(m.laufend)} + ${formatEuro(m.versicherung)} + ${formatEuro(m.betrieb)} + ${formatEuro(m.rueckgabe)} = <strong>${formatEuro(m.total)}</strong>` +
+              (m.incomplete ? ` (Spanne: ${formatEuro(m.bestTotal)} – ${formatEuro(m.worstTotal)})` : '');
+          } else if (rowKey === 'effMonthly') {
+            detail = `${formatEuro(m.total)} ÷ ${m.laufzeit} Monate = <strong>${formatEuro(m.effMonthly, 2)}</strong>`;
+          } else if (rowKey === 'costPerKm') {
+            detail = m.costPerKm !== null ? `${formatEuro(m.total)} ÷ ${fmtNum.format(Math.round(m.gesamtFahrleistung))} km = <strong>${formatEuro(m.costPerKm, 2)} / km</strong>` : 'Bei 0 km nicht berechenbar';
+          } else if (rowKey === 'leasingFactor') {
+            const s = valOf(offer.sonderzahlung) ?? 0;
+            const r = valOf(offer.monatsrate);
+            const blp = valOf(offer.bruttolistenpreis);
+            detail = m.leasingFactor !== null ? `(${formatEuro(r)} + ${formatEuro(s)} ÷ ${m.laufzeit}) ÷ ${formatEuro(blp)} × 100 = <strong>${fmtDec2.format(m.leasingFactor)}</strong>` : 'Bruttolistenpreis fehlt';
+          } else if (rowKey === 'einmalig') {
+            const extra = (offer.weiterePflichtkosten || []).reduce((a, i) => a + (i.betrag || 0), 0);
+            detail = `${formatEuro(valOf(offer.sonderzahlung) ?? 0)} + ${formatEuro(valOf(offer.ueberfuehrung) ?? 0)} + ${formatEuro(valOf(offer.zulassung) ?? 0)} + ${formatEuro(valOf(offer.gebuehren) ?? 0)} + ${formatEuro(extra)} = <strong>${formatEuro(m.einmalig)}</strong>`;
+          } else if (rowKey === 'laufend') {
+            detail = `${formatEuro(valOf(offer.monatsrate))} × ${m.laufzeit} Mon. = <strong>${formatEuro(m.laufend)}</strong>`;
+          } else if (rowKey === 'versicherung') {
+            detail = `${formatEuro(g.vollkaskoProJahr + g.teilkaskoHaftpflichtProJahr)} × ${(m.laufzeit / 12).toFixed(2)} J. = <strong>${formatEuro(m.versicherung)}</strong>`;
+          } else if (rowKey === 'rueckgabe') {
+            detail = `Delta ${fmtNum.format(Math.round(m.deltaKm))} km (Toleranz ${fmtNum.format(m.toleranz)} km) → Mehr-km ${formatEuro(m.mehrKmKosten)} − Erstattung ${formatEuro(m.minderKmErstattungSum)} + Minderwert ${formatEuro(m.minderwert)} = <strong>${formatEuro(m.rueckgabe)}</strong>`;
+          } else {
+            const v = m[rowKey];
+            detail = typeof v === 'number' ? `<strong>${formatEuro(v)}</strong>` : `Eingabewert: <strong>${escapeHtml(String(valOf(offer[rowKey]) ?? 'Fehlt'))}</strong>`;
+          }
+          return `
+            <div class="formula-offer-row">
+              <div style="font-weight:600;">${escapeHtml(offer.name)}</div>
+              <div class="num" style="color:var(--text-secondary);font-size:var(--fs-sm);">${detail}</div>
+            </div>
+          `;
+        }).join('');
+
+        document.getElementById('formulaModalTitle').textContent = `So wird „${rowLabel}“ berechnet`;
+        document.getElementById('formulaModalBody').innerHTML = `
+          <div class="formula-box">
+            <div style="font-weight:600;margin-bottom:4px;">Formel</div>
+            <div>${escapeHtml(info.formula)}</div>
+            <div class="field-hint" style="margin-top:8px;">${escapeHtml(info.note)}</div>
+          </div>
+          <div>${rowsHtml}</div>
+        `;
+        openModal('formulaModal');
+      }
+
+      /* ======================================================================
+         14. RENDERING: SUMMARY, ALERTS, TABLE & CHARTS
+         ====================================================================== */
+      function renderAll() {
+        const hasOffers = state.offers.length > 0;
+        document.getElementById('emptyState').hidden = hasOffers;
+        document.getElementById('mainView').hidden = !hasOffers;
+
+        syncWhatIfControls();
+        if (!hasOffers) return;
+
+        const computed = state.offers.map((offer, idx) => ({
+          offer,
+          idx,
+          m: computeOfferMetrics(offer)
+        }));
+
+        const validRanked = [...computed]
+          .filter((x) => !x.m.coreMissing && x.m.total !== null)
+          .sort((a, b) => a.m.total - b.m.total);
+
+        const winner = validRanked[0] || null;
+        const runnerUp = validRanked[1] || null;
+
+        renderSummary(winner, runnerUp, computed);
+        renderAlerts(computed);
+        renderTable(computed, winner);
+        renderCharts(computed);
+      }
+
+      function syncWhatIfControls() {
+        const g = state.globals;
+        const effKm = Math.round(g.erwarteteKmProJahr * g.kmFaktor);
+        document.getElementById('whatIfKmSlider').value = String(Math.min(40000, effKm));
+        document.getElementById('whatIfKmDisplay').textContent = `${fmtNum.format(effKm)} km`;
+
+        document.querySelectorAll('[data-km-factor]').forEach((btn) => {
+          const f = parseFloat(btn.getAttribute('data-km-factor'));
+          btn.setAttribute('aria-pressed', String(Math.abs(f - g.kmFaktor) < 0.01));
+        });
+
+        document.getElementById('whatIfHorizonSlider').value = String(g.horizonOverride);
+        document.getElementById('whatIfHorizonDisplay').textContent = g.horizonOverride === 0 ? 'Laut Angebot' : `${g.horizonOverride} Monate`;
+
+        document.getElementById('whatIfInsSlider').value = String(Math.min(2400, g.vollkaskoProJahr));
+        document.getElementById('whatIfInsDisplay').textContent = formatEuro(g.vollkaskoProJahr);
+
+        document.getElementById('whatIfWearDisplay').textContent = formatEuro(MINDERWERT_MAP[g.minderwertSzenario] ?? 450);
+        document.querySelectorAll('[data-wear]').forEach((btn) => {
+          btn.setAttribute('aria-pressed', String(btn.getAttribute('data-wear') === g.minderwertSzenario));
+        });
+      }
+
+      function renderSummary(winner, runnerUp, computed) {
+        const totalEl = document.getElementById('summaryTotal');
+        const nameEl = document.getElementById('summaryOfferName');
+        const metaEl = document.getElementById('summaryMeta');
+        const kickerEl = document.getElementById('summaryKicker');
+
+        if (!winner) {
+          kickerEl.textContent = 'Berechnung noch nicht vollständig';
+          totalEl.textContent = 'Unvollständig';
+          nameEl.textContent = computed[0]?.offer.name || '';
+          metaEl.innerHTML = '<span>Mindestens Monatsrate und Laufzeit eintragen, um Gesamtkosten zu berechnen.</span>';
+          return;
+        }
+
+        const w = winner.m;
+        kickerEl.textContent = w.incomplete
+          ? 'Vorläufig günstigstes Angebot (Angaben unvollständig)'
+          : 'Günstigstes Angebot nach Gesamtkosten';
+
+        animateValue(totalEl, w.total, (v) => formatEuro(v));
+        nameEl.textContent = winner.offer.name;
+
+        const parts = [];
+        if (w.incomplete) {
+          parts.push(`<span class="status-text-warn">Spanne: ${formatEuro(w.bestTotal)} – ${formatEuro(w.worstTotal)}</span>`);
+        }
+        parts.push(`<span class="num">${formatEuro(w.effMonthly, 2)} / Monat effektiv</span>`);
+        if (w.costPerKm !== null) parts.push(`<span class="num">${formatEuro(w.costPerKm, 2)} / km</span>`);
+        if (w.leasingFactor !== null) parts.push(`<span class="num">LF ${fmtDec2.format(w.leasingFactor)}</span>`);
+
+        if (runnerUp) {
+          const diff = runnerUp.m.total - w.total;
+          parts.push(`<span class="summary-diff num">${formatEuro(diff)} günstiger als ${escapeHtml(runnerUp.offer.name)}</span>`);
+        } else if (computed.length === 1) {
+          parts.push('<span>Nur 1 Angebot im Vergleich – weiteres hinzufügen für Differenzvergleich</span>');
+        }
+
+        metaEl.innerHTML = parts.join('<span aria-hidden="true">·</span>');
+      }
+
+      function renderAlerts(computed) {
+        const stack = document.getElementById('alertsStack');
+        const alerts = [];
+
+        computed.forEach(({ offer, idx, m }) => {
+          const rate = valOf(offer.monatsrate);
+          const laufzeit = valOf(offer.laufzeit);
+          const lf = m.leasingFactor;
+
+          // 1. Warnung bei auffällig niedriger Rate mit hohen Nebenkosten
+          if (rate !== null && laufzeit !== null && m.einmalig !== null) {
+            const monthlyUpfront = m.einmalig / laufzeit;
+            const ueberf = valOf(offer.ueberfuehrung) ?? 0;
+            if ((rate <= 210 || (lf !== null && lf < 0.6)) && (monthlyUpfront > rate * 0.42 || ueberf >= 1200)) {
+              alerts.push({
+                level: 'warn',
+                idx,
+                title: `${offer.name}: Niedrige Rate durch hohe Einmalkosten relativiert`,
+                text: `Rate ${formatEuro(rate)}/Mon., aber ${formatEuro(m.einmalig)} Einmalkosten (+${formatEuro(monthlyUpfront, 2)}/Mon. effektiv).`
+              });
+            }
+          }
+
+          // 2. Fehlende Pflichtangaben
+          if (m.incomplete) {
+            alerts.push({
+              level: 'bad',
+              idx,
+              title: `${offer.name}: Unvollständig (${m.missingFields.length} fehlende Angaben)`,
+              text: `Fehlt: ${m.missingFields.join(', ')}. Es wird eine Best-/Worst-Case-Spanne berechnet.`
+            });
+          }
+
+          // 3. Fehlender Mehrkilometersatz
+          if (valOf(offer.mehrKmPreis) === null) {
+            alerts.push({
+              level: 'warn',
+              idx,
+              title: `${offer.name}: Mehrkilometerpreis fehlt`,
+              text: m.deltaKm > 0
+                ? `Bei aktuell ${fmtNum.format(Math.round(m.deltaKm))} Mehrkilometern kann ein fehlender Satz hohe Rückgabekosten verdecken.`
+                : 'Ohne hinterlegten Preis je Mehrkilometer ist das Rückgaberisiko bei Mehrverbrauch nicht exakt beziffert.'
+            });
+          }
+        });
+
+        stack.innerHTML = alerts.map((a) => `
+          <div class="alert-item ${a.level}">
+            <div class="alert-lead">
+              <svg class="icon alert-icon" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M10.29 3.86L1.82 18a2 2 0 001.71 3h16.94a2 2 0 001.71-3L13.71 3.86a2 2 0 00-3.42 0z"></path>
+                <path d="M12 9v4m0 4h.01"></path>
+              </svg>
+              <div>
+                <div class="alert-title">${escapeHtml(a.title)}</div>
+                <div class="alert-text">${escapeHtml(a.text)}</div>
+              </div>
+            </div>
+            <button type="button" class="mini-btn alert-edit-btn" data-edit-idx="${a.idx}">Prüfen</button>
+          </div>
+        `).join('');
+
+        stack.querySelectorAll('.alert-edit-btn').forEach((btn) => {
+          btn.addEventListener('click', () => openOfferEditorByIndex(parseInt(btn.getAttribute('data-edit-idx'), 10)));
+        });
+      }
+
+      function openOfferEditorByIndex(idx, focusFieldKey = null) {
+        const offer = state.offers[idx];
+        if (!offer) return;
+        openReviewModal({
+          mode: 'edit',
+          offerIndex: idx,
+          offer,
+          rawText: '',
+          marks: [],
+          methodLabel: 'Angebot bearbeiten'
+        }, focusFieldKey);
+      }
+
+      function renderTable(computed, winner) {
+        const thead = document.getElementById('compareThead');
+        const tbody = document.getElementById('compareTbody');
+
+        thead.innerHTML = `
+          <tr>
+            <th>Kostenposition</th>
+            ${computed.map(({ offer, idx, m }) => {
+              const isWin = winner && winner.idx === idx;
+              const statusHtml = m.incomplete
+                ? `<span class="status-text-bad">unvollständig (${m.missingFields.length})</span>`
+                : (m.uncertainFields.length > 0
+                  ? `<span class="status-text-warn">${m.uncertainFields.length} unsicher</span>`
+                  : `<span class="status-text-ok">vollständig</span>`);
+              return `
+                <th class="offer-col-head ${isWin ? 'is-winner' : ''}">
+                  <div class="offer-head-top">
+                    <span class="offer-rank ${isWin ? '' : 'muted'}">${isWin ? 'Günstigstes Angebot' : `Angebot ${idx + 1}`}</span>
+                    <span class="field-hint">${offer.antrieb === 'elektro' ? 'Elektro' : (offer.antrieb === 'hybrid' ? 'Hybrid' : 'Verbrenner')}</span>
+                  </div>
+                  <div class="offer-name">${escapeHtml(offer.name)}</div>
+                  <div class="offer-car">${escapeHtml(offer.fahrzeug || 'Ohne Modellangabe')}</div>
+                  <div class="offer-status-line">${statusHtml}</div>
+                  <div class="offer-col-actions no-print">
+                    <button type="button" class="mini-btn col-edit-btn" data-idx="${idx}">Bearbeiten</button>
+                    ${state.offers.length < MAX_OFFERS ? `<button type="button" class="mini-btn col-dup-btn" data-idx="${idx}" title="Duplizieren">Kopieren</button>` : ''}
+                    <button type="button" class="mini-btn btn-danger-text col-del-btn" data-idx="${idx}" title="Entfernen">Löschen</button>
+                  </div>
+                </th>
+              `;
+            }).join('')}
+          </tr>
+        `;
+
+        const groups = [
+          {
+            id: 'kennzahlen',
+            title: 'Ergebnis & Kennzahlen',
+            rows: [
+              {
+                key: 'total',
+                label: 'Gesamtkosten',
+                isTotal: true,
+                render: (c) => {
+                  if (c.m.coreMissing) return '<span class="status-text-bad">unvollständig</span>';
+                  const sub = c.m.incomplete ? `<span class="cell-sub status-text-warn num">Spanne ${formatEuro(c.m.bestTotal)} – ${formatEuro(c.m.worstTotal)}</span>` : '';
+                  return `<span class="num">${formatEuro(c.m.total)}</span>${sub}`;
+                }
+              },
+              {
+                key: 'effMonthly',
+                label: 'Effektive Monatskosten',
+                render: (c) => c.m.effMonthly !== null ? `<span class="num">${formatEuro(c.m.effMonthly, 2)}</span>` : '<span class="status-text-bad">–</span>'
+              },
+              {
+                key: 'costPerKm',
+                label: 'Kosten pro km',
+                render: (c) => c.m.costPerKm !== null ? `<span class="num">${formatEuro(c.m.costPerKm, 2)}</span>` : '–'
+              },
+              {
+                key: 'leasingFactor',
+                label: 'Leasingfaktor',
+                fieldKey: 'bruttolistenpreis',
+                render: (c) => c.m.leasingFactor !== null ? `<span class="num">${fmtDec2.format(c.m.leasingFactor)}</span>` : '<span class="status-text-warn">BLP fehlt</span>'
+              }
+            ]
+          },
+          {
+            id: 'einmalig',
+            title: 'Einmalige Kosten',
+            rows: [
+              { key: 'sonderzahlung', label: 'Sonderzahlung', fieldKey: 'sonderzahlung', render: (c) => renderFieldCell(c.offer.sonderzahlung, 0) },
+              { key: 'ueberfuehrung', label: 'Überführung', fieldKey: 'ueberfuehrung', render: (c) => renderFieldCell(c.offer.ueberfuehrung, 0) },
+              { key: 'zulassung', label: 'Zulassung', fieldKey: 'zulassung', render: (c) => renderFieldCell(c.offer.zulassung, 0) },
+              { key: 'gebuehren', label: 'Bearbeitungsgebühr', fieldKey: 'gebuehren', render: (c) => renderFieldCell(c.offer.gebuehren, 0) },
+              {
+                key: 'weiterePflichtkosten',
+                label: 'Weitere Pflichtkosten',
+                fieldKey: 'sonderzahlung',
+                render: (c) => {
+                  const sum = (c.offer.weiterePflichtkosten || []).reduce((a, i) => a + (i.betrag || 0), 0);
+                  const count = (c.offer.weiterePflichtkosten || []).length;
+                  return `<span class="num">${formatEuro(sum)}</span>${count ? `<span class="cell-sub">${count} Position(en)</span>` : ''}`;
+                }
+              },
+              {
+                key: 'einmalig',
+                label: 'Summe Einmalig',
+                isSubtotal: true,
+                render: (c) => c.m.einmalig !== null ? `<span class="num">${formatEuro(c.m.einmalig)}</span>` : '–'
+              }
+            ]
+          },
+          {
+            id: 'laufend',
+            title: 'Laufende Leasingkosten',
+            rows: [
+              { key: 'monatsrate', label: 'Monatsrate', fieldKey: 'monatsrate', render: (c) => renderFieldCell(c.offer.monatsrate, 2) },
+              {
+                key: 'laufzeit',
+                label: 'Laufzeit (Monate)',
+                fieldKey: 'laufzeit',
+                render: (c) => {
+                  const raw = valOf(c.offer.laufzeit);
+                  const used = c.m.laufzeit;
+                  const sub = (raw !== null && used !== raw) ? `<span class="cell-sub">Angebot: ${raw} Mon.</span>` : '';
+                  return (used !== null ? `<span class="num">${used} Mon.</span>` : '<span class="status-text-bad">Fehlt</span>') + sub;
+                }
+              },
+              { key: 'kmProJahr', label: 'Vertragskilometer / Jahr', fieldKey: 'kmProJahr', render: (c) => renderKmFieldCell(c.offer.kmProJahr) },
+              {
+                key: 'laufend',
+                label: 'Summe Leasingraten',
+                isSubtotal: true,
+                render: (c) => c.m.laufend !== null ? `<span class="num">${formatEuro(c.m.laufend)}</span>` : '–'
+              }
+            ]
+          },
+          {
+            id: 'versicherung',
+            title: 'Versicherung & Betrieb',
+            rows: [
+              {
+                key: 'versicherung',
+                label: 'Vollkasko & Haftpflicht (gesamt)',
+                openGlobals: true,
+                render: (c) => c.m.versicherung !== null ? `<span class="num">${formatEuro(c.m.versicherung)}</span><span class="cell-sub">${formatEuro(state.globals.vollkaskoProJahr + state.globals.teilkaskoHaftpflichtProJahr)}/J.</span>` : '–'
+              },
+              {
+                key: 'steuer',
+                label: 'Kfz-Steuer (gesamt)',
+                openGlobals: true,
+                render: (c) => {
+                  if (c.m.steuer === null) return '–';
+                  const note = (c.offer.antrieb === 'elektro' && state.globals.kfzSteuerIstSchaetzung)
+                    ? 'E-Auto befreit (Schätzung)'
+                    : (state.globals.kfzSteuerIstSchaetzung ? 'Schätzwert' : 'Manuell');
+                  return `<span class="num">${formatEuro(c.m.steuer)}</span><span class="cell-sub">${note}</span>`;
+                }
+              },
+              {
+                key: 'wartung',
+                label: 'Wartung & Verschleiß',
+                fieldKey: 'wartungImPaket',
+                render: (c) => {
+                  const inPkg = valOf(c.offer.wartungImPaket);
+                  if (inPkg === true) return '<span class="status-text-ok num">0 €</span><span class="cell-sub">Im Paket enthalten</span>';
+                  if (c.m.wartung === null) return '–';
+                  return `<span class="num">${formatEuro(c.m.wartung)}</span><span class="cell-sub">${inPkg === null ? 'Paket unbekannt' : 'Global angesetzt'}</span>`;
+                }
+              },
+              {
+                key: 'reifen',
+                label: 'Reifen (gesamt)',
+                openGlobals: true,
+                render: (c) => c.m.reifen !== null ? `<span class="num">${formatEuro(c.m.reifen)}</span>` : '–'
+              },
+              {
+                key: 'energie',
+                label: 'Energie / Kraftstoff',
+                openGlobals: true,
+                render: (c) => {
+                  if (!state.globals.energieAktiv) return '<span class="field-hint">Deaktiviert (optional)</span>';
+                  return c.m.energie !== null ? `<span class="num">${formatEuro(c.m.energie)}</span>` : '–';
+                }
+              }
+            ]
+          },
+          {
+            id: 'rueckgabe',
+            title: 'Rückgabe & Kilometer',
+            rows: [
+              { key: 'mehrKmPreis', label: 'Preis je Mehrkilometer', fieldKey: 'mehrKmPreis', render: (c) => renderFieldCell(c.offer.mehrKmPreis, 3, '/km') },
+              { key: 'minderKmErstattung', label: 'Erstattung je Minderkilometer', fieldKey: 'minderKmErstattung', render: (c) => renderFieldCell(c.offer.minderKmErstattung, 3, '/km') },
+              { key: 'toleranzgrenze', label: 'Toleranzgrenze', fieldKey: 'toleranzgrenze', render: (c) => renderKmFieldCell(c.offer.toleranzgrenze) },
+              {
+                key: 'rueckgabe',
+                label: 'Summe Rückgabe & Mehr-km',
+                isSubtotal: true,
+                render: (c) => {
+                  if (c.m.rueckgabe === null) return '–';
+                  const deltaStr = c.m.deltaKm >= 0 ? `+${fmtNum.format(Math.round(c.m.deltaKm))} km` : `${fmtNum.format(Math.round(c.m.deltaKm))} km`;
+                  return `<span class="num">${formatEuro(c.m.rueckgabe)}</span><span class="cell-sub">Abweichung ${deltaStr}</span>`;
+                }
+              }
+            ]
+          }
+        ];
+
+        let html = '';
+        for (const grp of groups) {
+          const collapsed = Boolean(state.collapsedGroups[grp.id]);
+          html += `
+            <tr class="group-row">
+              <td colspan="${computed.length + 1}">
+                <button type="button" class="group-toggle" data-group-toggle="${grp.id}" aria-expanded="${!collapsed}">
+                  <svg class="icon icon-sm chevron" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"></path></svg>
+                  <span>${escapeHtml(grp.title)}</span>
+                </button>
+              </td>
+            </tr>
+          `;
+          for (const r of grp.rows) {
+            const rowCls = [
+              r.isTotal ? 'total-row' : '',
+              r.isSubtotal ? 'subtotal-row' : '',
+              collapsed ? 'row-hidden' : 'row-anim'
+            ].filter(Boolean).join(' ');
+
+            html += `
+              <tr class="${rowCls}" data-group-row="${grp.id}">
+                <td>
+                  <div class="label-cell-inner">
+                    <span>${escapeHtml(r.label)}</span>
+                    <button type="button" class="info-trigger no-print" data-info-key="${r.key}" data-info-label="${escapeHtml(r.label)}" aria-label="Rechenweg für ${escapeHtml(r.label)}">
+                      <svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><path d="M12 16v-4M12 8h.01"></path></svg>
+                    </button>
+                  </div>
+                </td>
+                ${computed.map((c) => {
+                  const content = r.render(c);
+                  if (r.fieldKey) {
+                    return `<td><button type="button" class="cell-btn cell-edit-trigger" data-idx="${c.idx}" data-field="${r.fieldKey}">${content}</button></td>`;
+                  }
+                  if (r.openGlobals) {
+                    return `<td><button type="button" class="cell-btn cell-globals-trigger">${content}</button></td>`;
+                  }
+                  return `<td>${content}</td>`;
+                }).join('')}
+              </tr>
+            `;
+          }
+        }
+
+        tbody.innerHTML = html;
+
+        // Wire table interactions
+        thead.querySelectorAll('.col-edit-btn').forEach((b) => b.addEventListener('click', () => openOfferEditorByIndex(parseInt(b.dataset.idx, 10))));
+        thead.querySelectorAll('.col-dup-btn').forEach((b) => b.addEventListener('click', () => {
+          const i = parseInt(b.dataset.idx, 10);
+          const copy = structuredCloneSafe(state.offers[i]);
+          copy.id = 'off-' + Date.now();
+          copy.name = copy.name + ' (Kopie)';
+          state.offers.push(copy);
+          saveState();
+          renderAll();
+        }));
+        thead.querySelectorAll('.col-del-btn').forEach((b) => b.addEventListener('click', () => {
+          const i = parseInt(b.dataset.idx, 10);
+          state.offers.splice(i, 1);
+          saveState();
+          renderAll();
+        }));
+
+        tbody.querySelectorAll('[data-group-toggle]').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            const gid = btn.getAttribute('data-group-toggle');
+            state.collapsedGroups[gid] = !state.collapsedGroups[gid];
+            saveState();
+            renderTable(computed, winner);
+          });
+        });
+
+        tbody.querySelectorAll('.info-trigger').forEach((btn) => {
+          btn.addEventListener('click', () => openFormulaModal(btn.dataset.infoKey, btn.dataset.infoLabel));
+        });
+
+        tbody.querySelectorAll('.cell-edit-trigger').forEach((btn) => {
+          btn.addEventListener('click', () => openOfferEditorByIndex(parseInt(btn.dataset.idx, 10), btn.dataset.field));
+        });
+
+        tbody.querySelectorAll('.cell-globals-trigger').forEach((btn) => {
+          btn.addEventListener('click', openGlobalsModal);
+        });
+      }
+
+      function renderFieldCell(field, decimals = 0, suffix = '') {
+        if (!field || field.status === 'fehlt' || field.value === null || field.value === undefined) {
+          return '<span class="status-text-bad">Fehlt</span>';
+        }
+        const statusHint = field.status === 'unsicher' ? '<span class="cell-sub status-text-warn">unsicher</span>' : '';
+        return `<span class="num">${formatEuro(field.value, decimals)}${escapeHtml(suffix)}</span>${statusHint}`;
+      }
+
+      function renderKmFieldCell(field) {
+        if (!field || field.status === 'fehlt' || field.value === null || field.value === undefined) {
+          return '<span class="status-text-bad">Fehlt</span>';
+        }
+        const statusHint = field.status === 'unsicher' ? '<span class="cell-sub status-text-warn">unsicher</span>' : '';
+        return `<span class="num">${fmtNum.format(field.value)} km</span>${statusHint}`;
+      }
+
+      /* ======================================================================
+         15. CHARTS (SVG — Stacked Bar, Cumulative Line, Km Break-Even Curve)
+         ====================================================================== */
+      function renderCharts(computed) {
+        renderStackedChart(computed);
+        renderCumulativeChart(computed);
+        renderKmCurveChart(computed);
+      }
+
+      function renderStackedChart(computed) {
+        const wrap = document.getElementById('stackedChartWrap');
+        const valid = computed.filter((c) => !c.m.coreMissing);
+        if (!valid.length) {
+          wrap.innerHTML = '<div class="field-hint">Für dieses Diagramm fehlen noch Monatsrate oder Laufzeit.</div>';
+          return;
+        }
+
+        const sorted = [...valid].sort((a, b) => a.m.total - b.m.total);
+        const maxTotal = Math.max(...sorted.map((x) => Math.max(x.m.worstTotal, x.m.total)), 1000);
+        const rowH = 54;
+        const padL = 150;
+        const padR = 88;
+        const padT = 10;
+        const width = 560;
+        const chartW = width - padL - padR;
+        const height = padT + sorted.length * rowH + 16;
+
+        const barsSvg = sorted.map((item, idx) => {
+          const y = padT + idx * rowH;
+          const m = item.m;
+          const segments = [
+            { label: 'Leasingraten', val: Math.max(0, m.laufend), color: 'var(--chart-c1)' },
+            { label: 'Einmalig', val: Math.max(0, m.einmalig), color: 'var(--chart-c2)' },
+            { label: 'Versicherung & Betrieb', val: Math.max(0, m.versicherung + m.betrieb), color: 'var(--chart-c3)' },
+            { label: 'Rückgabe', val: Math.max(0, m.rueckgabe), color: 'var(--chart-c4)' }
+          ];
+          const sumSeg = segments.reduce((a, s) => a + s.val, 0);
+          let curX = padL;
+          const segRects = segments.map((s) => {
+            const w = (s.val / maxTotal) * chartW;
+            const rect = `<rect class="bar-anim" style="animation-delay:${idx * 65}ms" x="${curX.toFixed(1)}" y="${y + 12}" width="${Math.max(0, w).toFixed(1)}" height="22" rx="2" fill="${s.color}" data-tip-title="${escapeHtml(item.offer.name)}" data-tip-body="${escapeHtml(s.label)}: ${formatEuro(s.val)}"></rect>`;
+            curX += w;
+            return rect;
+          }).join('');
+
+          const totalX = padL + (sumSeg / maxTotal) * chartW + 8;
+          return `
+            <g>
+              <text x="0" y="${y + 27}" fill="var(--text-primary)" font-size="12" font-weight="500">${escapeHtml(truncate(item.offer.name, 20))}</text>
+              ${segRects}
+              <text x="${totalX.toFixed(1)}" y="${y + 27}" fill="var(--text-primary)" font-size="12" font-weight="600" class="num">${formatEuro(m.total)}</text>
+            </g>
+          `;
+        }).join('');
+
+        wrap.innerHTML = `
+          <svg class="chart-svg" viewBox="0 0 ${width} ${height}" role="img" aria-label="Gestapelte Gesamtkosten je Angebot">
+            ${barsSvg}
+          </svg>
+          <div class="chart-tooltip" id="stackedTip"></div>
+        `;
+
+        wireSvgTooltips(wrap, 'stackedTip');
+      }
+
+      function renderCumulativeChart(computed) {
+        const wrap = document.getElementById('cumChartWrap');
+        const legend = document.getElementById('cumLegend');
+        const valid = computed.filter((c) => !c.m.coreMissing);
+        if (!valid.length) {
+          legend.innerHTML = '';
+          wrap.innerHTML = '<div class="field-hint">Noch keine vollständigen Laufzeitdaten vorhanden.</div>';
+          return;
+        }
+
+        const lineColors = ['var(--chart-line-1)', 'var(--chart-line-2)', 'var(--chart-line-3)', 'var(--chart-line-4)', 'var(--chart-line-5)', 'var(--chart-line-6)'];
+        const maxMonths = Math.max(...valid.map((x) => x.m.laufzeit), 12);
+
+        const series = valid.map((c, idx) => {
+          const pts = [];
+          const m = c.m;
+          const perMonthRun = (m.laufend + m.versicherung + m.betrieb) / m.laufzeit;
+          for (let month = 0; month <= m.laufzeit; month++) {
+            const extraReturn = month === m.laufzeit ? m.rueckgabe : 0;
+            pts.push({ month, cost: m.einmalig + perMonthRun * month + extraReturn });
+          }
+          return { name: c.offer.name, color: lineColors[idx % lineColors.length], pts, endMonth: m.laufzeit };
+        });
+
+        legend.innerHTML = series.map((s) => `<span class="legend-item"><span class="legend-swatch" style="background:${s.color}"></span>${escapeHtml(s.name)}</span>`).join('');
+
+        const maxCost = Math.max(...series.flatMap((s) => s.pts.map((p) => p.cost)), 1000);
+        const w = 560, h = 250, pL = 56, pR = 20, pT = 16, pB = 34;
+        const cW = w - pL - pR;
+        const cH = h - pT - pB;
+
+        const xOf = (mo) => pL + (mo / maxMonths) * cW;
+        const yOf = (cost) => pT + cH - (cost / maxCost) * cH;
+
+        const gridY = [0, 0.25, 0.5, 0.75, 1].map((t) => {
+          const val = maxCost * t;
+          const y = yOf(val);
+          return `<line x1="${pL}" y1="${y.toFixed(1)}" x2="${w - pR}" y2="${y.toFixed(1)}" stroke="var(--border-hairline)" />
+                  <text x="${pL - 8}" y="${(y + 4).toFixed(1)}" text-anchor="end" fill="var(--text-tertiary)" font-size="11" class="num">${fmtNum.format(Math.round(val / 1000))}k</text>`;
+        }).join('');
+
+        const monthTicks = [0, 12, 24, 36, 48, 60].filter((m) => m <= maxMonths);
+        const gridX = monthTicks.map((m) => {
+          const x = xOf(m);
+          return `<text x="${x.toFixed(1)}" y="${h - 10}" text-anchor="middle" fill="var(--text-tertiary)" font-size="11" class="num">${m} M</text>`;
+        }).join('');
+
+        const paths = series.map((s) => {
+          const d = s.pts.map((p, i) => `${i === 0 ? 'M' : 'L'}${xOf(p.month).toFixed(1)},${yOf(p.cost).toFixed(1)}`).join(' ');
+          const last = s.pts[s.pts.length - 1];
+          return `<path d="${d}" fill="none" stroke="${s.color}" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"></path>
+                  <circle cx="${xOf(last.month).toFixed(1)}" cy="${yOf(last.cost).toFixed(1)}" r="4" fill="${s.color}"></circle>`;
+        }).join('');
+
+        wrap.innerHTML = `
+          <svg class="chart-svg" id="cumSvg" viewBox="0 0 ${w} ${h}" role="img" aria-label="Kumulierte Kosten über die Laufzeit">
+            ${gridY}
+            ${gridX}
+            ${paths}
+            <line id="cumHoverLine" x1="0" y1="${pT}" x2="0" y2="${pT + cH}" stroke="var(--border-strong)" stroke-dasharray="3 3" visibility="hidden"></line>
+          </svg>
+          <div class="chart-tooltip" id="cumTip"></div>
+        `;
+
+        const svg = document.getElementById('cumSvg');
+        const tip = document.getElementById('cumTip');
+        const hoverLine = document.getElementById('cumHoverLine');
+
+        svg.addEventListener('pointermove', (e) => {
+          const rect = svg.getBoundingClientRect();
+          const relX = ((e.clientX - rect.left) / rect.width) * w;
+          const month = Math.max(0, Math.min(maxMonths, Math.round(((relX - pL) / cW) * maxMonths)));
+          const xSvg = xOf(month);
+          hoverLine.setAttribute('x1', xSvg);
+          hoverLine.setAttribute('x2', xSvg);
+          hoverLine.setAttribute('visibility', 'visible');
+
+          const rows = series.map((s) => {
+            const pt = s.pts.find((p) => p.month === month);
+            return pt ? `<div style="display:flex;justify-content:space-between;gap:12px;"><span>${escapeHtml(truncate(s.name, 16))}</span><strong class="num">${formatEuro(pt.cost)}</strong></div>` : '';
+          }).filter(Boolean).join('');
+
+          tip.innerHTML = `<div style="font-weight:600;margin-bottom:4px;">Monat ${month}</div>${rows}`;
+          tip.style.left = Math.min(rect.width - 190, Math.max(8, e.clientX - rect.left + 12)) + 'px';
+          tip.style.top = '12px';
+          tip.classList.add('visible');
+        });
+        svg.addEventListener('pointerleave', () => {
+          hoverLine.setAttribute('visibility', 'hidden');
+          tip.classList.remove('visible');
+        });
+      }
+
+      function renderKmCurveChart(computed) {
+        const wrap = document.getElementById('kmChartWrap');
+        const legend = document.getElementById('kmLegend');
+        const beList = document.getElementById('breakevenList');
+        const valid = computed.filter((c) => !c.m.coreMissing);
+        if (!valid.length) {
+          legend.innerHTML = '';
+          beList.innerHTML = '';
+          wrap.innerHTML = '<div class="field-hint">Noch keine vollständigen Daten für die Kilometerkurve.</div>';
+          return;
+        }
+
+        const lineColors = ['var(--chart-line-1)', 'var(--chart-line-2)', 'var(--chart-line-3)', 'var(--chart-line-4)', 'var(--chart-line-5)', 'var(--chart-line-6)'];
+        const kmSteps = [];
+        for (let km = 5000; km <= 35000; km += 1000) kmSteps.push(km);
+
+        const series = valid.map((c, idx) => ({
+          name: c.offer.name,
+          color: lineColors[idx % lineColors.length],
+          pts: kmSteps.map((km) => ({ km, cost: computeOfferMetrics(c.offer, km).total }))
+        }));
+
+        // Detect leader changes (Kipppunkte)
+        const crossovers = [];
+        let prevLeader = null;
+        for (let i = 0; i < kmSteps.length; i++) {
+          const km = kmSteps[i];
+          let best = series[0];
+          for (const s of series) {
+            if (s.pts[i].cost < best.pts[i].cost) best = s;
+          }
+          if (prevLeader && prevLeader.name !== best.name) {
+            // Linear interpolation between i-1 and i
+            const a1 = prevLeader.pts[i - 1].cost;
+            const a2 = prevLeader.pts[i].cost;
+            const b1 = best.pts[i - 1].cost;
+            const b2 = best.pts[i].cost;
+            const denom = (a2 - a1) - (b2 - b1);
+            const t = Math.abs(denom) > 0.001 ? Math.max(0, Math.min(1, (b1 - a1) / denom)) : 0.5;
+            const exactKm = Math.round(kmSteps[i - 1] + t * 1000);
+            crossovers.push({ km: exactKm, from: prevLeader.name, to: best.name });
+          }
+          prevLeader = best;
+        }
+
+        legend.innerHTML = series.map((s) => `<span class="legend-item"><span class="legend-swatch" style="background:${s.color}"></span>${escapeHtml(s.name)}</span>`).join('');
+
+        const maxCost = Math.max(...series.flatMap((s) => s.pts.map((p) => p.cost)), 1000);
+        const minCost = Math.min(...series.flatMap((s) => s.pts.map((p) => p.cost)), 0);
+        const w = 1040, h = 280, pL = 62, pR = 24, pT = 22, pB = 36;
+        const cW = w - pL - pR;
+        const cH = h - pT - pB;
+
+        const xOf = (km) => pL + ((km - 5000) / 30000) * cW;
+        const yOf = (cost) => pT + cH - ((cost - minCost) / Math.max(1, maxCost - minCost)) * cH;
+
+        const gridY = [0, 0.25, 0.5, 0.75, 1].map((t) => {
+          const val = minCost + (maxCost - minCost) * t;
+          const y = yOf(val);
+          return `<line x1="${pL}" y1="${y.toFixed(1)}" x2="${w - pR}" y2="${y.toFixed(1)}" stroke="var(--border-hairline)" />
+                  <text x="${pL - 10}" y="${(y + 4).toFixed(1)}" text-anchor="end" fill="var(--text-tertiary)" font-size="11" class="num">${formatEuro(val)}</text>`;
+        }).join('');
+
+        const gridX = [5000, 10000, 15000, 20000, 25000, 30000, 35000].map((km) => {
+          const x = xOf(km);
+          return `<text x="${x.toFixed(1)}" y="${h - 10}" text-anchor="middle" fill="var(--text-tertiary)" font-size="11" class="num">${fmtNum.format(km)} km</text>`;
+        }).join('');
+
+        const currentKm = Math.max(5000, Math.min(35000, Math.round(state.globals.erwarteteKmProJahr * state.globals.kmFaktor)));
+        const currentX = xOf(currentKm);
+        const currentMarker = `<line x1="${currentX.toFixed(1)}" y1="${pT}" x2="${currentX.toFixed(1)}" y2="${pT + cH}" stroke="var(--accent)" stroke-width="1.5" stroke-dasharray="4 4"></line>
+                               <text x="${currentX.toFixed(1)}" y="13" text-anchor="middle" fill="var(--accent)" font-size="11" font-weight="600" class="num">Aktuell: ${fmtNum.format(currentKm)} km</text>`;
+
+        const crossMarkers = crossovers.map((cr) => {
+          const x = xOf(cr.km);
+          return `<line x1="${x.toFixed(1)}" y1="${pT}" x2="${x.toFixed(1)}" y2="${pT + cH}" stroke="var(--status-warn)" stroke-width="1.25"></line>
+                  <circle cx="${x.toFixed(1)}" cy="${pT + cH}" r="3.5" fill="var(--status-warn)"></circle>`;
+        }).join('');
+
+        const paths = series.map((s) => {
+          const d = s.pts.map((p, i) => `${i === 0 ? 'M' : 'L'}${xOf(p.km).toFixed(1)},${yOf(p.cost).toFixed(1)}`).join(' ');
+          return `<path d="${d}" fill="none" stroke="${s.color}" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"></path>`;
+        }).join('');
+
+        wrap.innerHTML = `
+          <svg class="chart-svg" id="kmSvg" viewBox="0 0 ${w} ${h}" role="img" aria-label="Kilometer-Szenario-Kurve mit Kipppunkten">
+            ${gridY}
+            ${gridX}
+            ${currentMarker}
+            ${crossMarkers}
+            ${paths}
+          </svg>
+          <div class="chart-tooltip" id="kmTip"></div>
+        `;
+
+        beList.innerHTML = crossovers.length
+          ? crossovers.map((cr) => `<span class="num"><strong>Kipppunkt bei ca. ${fmtNum.format(cr.km)} km/Jahr:</strong> ${escapeHtml(cr.to)} wird günstiger als ${escapeHtml(cr.from)}</span>`).join('')
+          : '<span>Zwischen 5.000 und 35.000 km/Jahr bleibt das günstigste Angebot unverändert.</span>';
+
+        const svg = document.getElementById('kmSvg');
+        const tip = document.getElementById('kmTip');
+        svg.addEventListener('pointermove', (e) => {
+          const rect = svg.getBoundingClientRect();
+          const relX = ((e.clientX - rect.left) / rect.width) * w;
+          const kmRaw = 5000 + ((relX - pL) / cW) * 30000;
+          const idx = Math.max(0, Math.min(kmSteps.length - 1, Math.round((kmRaw - 5000) / 1000)));
+          const km = kmSteps[idx];
+          const rows = [...series]
+            .sort((a, b) => a.pts[idx].cost - b.pts[idx].cost)
+            .map((s) => `<div style="display:flex;justify-content:space-between;gap:12px;"><span>${escapeHtml(truncate(s.name, 18))}</span><strong class="num">${formatEuro(s.pts[idx].cost)}</strong></div>`)
+            .join('');
+          tip.innerHTML = `<div style="font-weight:600;margin-bottom:4px;">${fmtNum.format(km)} km / Jahr</div>${rows}`;
+          tip.style.left = Math.min(rect.width - 200, Math.max(8, e.clientX - rect.left + 12)) + 'px';
+          tip.style.top = '16px';
+          tip.classList.add('visible');
+        });
+        svg.addEventListener('pointerleave', () => tip.classList.remove('visible'));
+      }
+
+      function wireSvgTooltips(wrap, tipId) {
+        const tip = document.getElementById(tipId);
+        wrap.querySelectorAll('[data-tip-title]').forEach((el) => {
+          el.addEventListener('pointerenter', (e) => {
+            const rect = wrap.getBoundingClientRect();
+            tip.innerHTML = `<div style="font-weight:600;">${el.getAttribute('data-tip-title')}</div><div class="num">${el.getAttribute('data-tip-body')}</div>`;
+            tip.style.left = Math.min(rect.width - 180, Math.max(8, e.clientX - rect.left + 10)) + 'px';
+            tip.style.top = Math.max(8, e.clientY - rect.top - 48) + 'px';
+            tip.classList.add('visible');
+          });
+          el.addEventListener('pointerleave', () => tip.classList.remove('visible'));
+        });
+      }
+
+      function truncate(str, max) {
+        return str.length > max ? str.slice(0, max - 1) + '…' : str;
+      }
+
+      /* ======================================================================
+         16. EXPORT (CSV / JSON) & PRINT
+         ====================================================================== */
+      function downloadFile(filename, content, mimeType) {
+        const blob = new Blob([content], { type: mimeType });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = filename;
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        setTimeout(() => URL.revokeObjectURL(url), 1000);
+      }
+
+      function exportCSV() {
+        const computed = state.offers.map((o) => ({ o, m: computeOfferMetrics(o) }));
+        const headers = ['Position', ...computed.map((c) => `"${c.o.name.replace(/"/g, '""')}"`)];
+        const rows = [
+          ['Fahrzeug', ...computed.map((c) => `"${(c.o.fahrzeug || '').replace(/"/g, '""')}"`)],
+          ['Gesamtkosten (EUR)', ...computed.map((c) => c.m.total !== null ? Math.round(c.m.total) : 'unvollständig')],
+          ['Effektive Monatskosten (EUR)', ...computed.map((c) => c.m.effMonthly !== null ? c.m.effMonthly.toFixed(2).replace('.', ',') : '')],
+          ['Kosten pro km (EUR)', ...computed.map((c) => c.m.costPerKm !== null ? c.m.costPerKm.toFixed(2).replace('.', ',') : '')],
+          ['Leasingfaktor', ...computed.map((c) => c.m.leasingFactor !== null ? c.m.leasingFactor.toFixed(2).replace('.', ',') : '')],
+          ['Monatsrate (EUR)', ...computed.map((c) => valOf(c.o.monatsrate) ?? '')],
+          ['Laufzeit (Monate)', ...computed.map((c) => c.m.laufzeit ?? '')],
+          ['Einmalkosten gesamt (EUR)', ...computed.map((c) => c.m.einmalig !== null ? Math.round(c.m.einmalig) : '')],
+          ['Versicherung gesamt (EUR)', ...computed.map((c) => c.m.versicherung !== null ? Math.round(c.m.versicherung) : '')],
+          ['Rückgabe & Mehr-km (EUR)', ...computed.map((c) => c.m.rueckgabe !== null ? Math.round(c.m.rueckgabe) : '')]
+        ];
+        const csv = '\uFEFF' + [headers.join(';'), ...rows.map((r) => r.join(';'))].join('\r\n');
+        downloadFile('leasingklar-vergleich.csv', csv, 'text/csv;charset=utf-8');
+      }
+
+      function exportJSON() {
+        const payload = {
+          exportedAt: new Date().toISOString(),
+          globals: state.globals,
+          offers: state.offers
+        };
+        downloadFile('leasingklar-vergleich.json', JSON.stringify(payload, null, 2), 'application/json');
+      }
+
+      /* ======================================================================
+         17. GLOBAL EVENT WIRING
+         ====================================================================== */
+      function wireEvents() {
+        // Theme Toggle (auto -> light -> dark -> auto)
+        document.getElementById('themeToggleBtn').addEventListener('click', () => {
+          const order = ['auto', 'light', 'dark'];
+          state.theme = order[(order.indexOf(state.theme) + 1) % order.length];
+          saveState();
+          applyTheme();
+        });
+
+        // PWA Install & Banner
+        document.getElementById('dismissPwaHintBtn').addEventListener('click', () => {
+          document.getElementById('pwaHintBanner').hidden = true;
+          try { localStorage.setItem(STORAGE_PWA_HINT_KEY, '1'); } catch (_) {}
+        });
+
+        document.getElementById('installAppBtn').addEventListener('click', async () => {
+          if (deferredInstallPrompt) {
+            await deferredInstallPrompt.prompt();
+            deferredInstallPrompt = null;
+            document.getElementById('installAppBtn').hidden = true;
+          }
+        });
+
+        // Open Import Modal
+        const openAddModal = () => {
+          document.getElementById('fileProgressWrap').hidden = true;
+          document.getElementById('fileErrorBox').hidden = true;
+          openModal('importModal');
+        };
+        document.getElementById('topAddOfferBtn').addEventListener('click', openAddModal);
+        document.getElementById('emptyAddBtn').addEventListener('click', openAddModal);
+        document.getElementById('tableAddOfferBtn').addEventListener('click', openAddModal);
+
+        // Sample Data
+        document.getElementById('emptySampleBtn').addEventListener('click', loadSampleOffers);
+        document.getElementById('loadSampleBtn').addEventListener('click', loadSampleOffers);
+
+        // Globals & Settings
+        document.getElementById('navGlobalsBtn').addEventListener('click', openGlobalsModal);
+        document.getElementById('openGlobalsBtn').addEventListener('click', openGlobalsModal);
+        document.getElementById('navSettingsBtn').addEventListener('click', () => {
+          document.getElementById('apiKeyInput').value = getApiKey();
+          openModal('settingsModal');
+        });
+
+        // Import Tabs
+        document.querySelectorAll('[data-import-tab]').forEach((tab) => {
+          tab.addEventListener('click', () => {
+            const target = tab.getAttribute('data-import-tab');
+            document.querySelectorAll('[data-import-tab]').forEach((t) => {
+              const active = t === tab;
+              t.classList.toggle('active', active);
+              t.setAttribute('aria-selected', String(active));
+            });
+            document.getElementById('importTabText').hidden = target !== 'text';
+            document.getElementById('importTabFile').hidden = target !== 'file';
+            document.getElementById('importTabManual').hidden = target !== 'manual';
+          });
+        });
+
+        // Sample Paste Text
+        document.getElementById('insertSampleTextBtn').addEventListener('click', () => {
+          document.getElementById('pasteOfferTextarea').value =
+            'Leasingmarkt Angebot: Cupra Leon Sportstourer 1.5 eTSI\n' +
+            'Bruttolistenpreis: 38.450 €\n' +
+            'Monatsrate: 239 € brutto / Monat (alternativ 269 € bei 24 Monaten)\n' +
+            'Laufzeit: 36 Monate · Jährliche Fahrleistung: 15.000 km/Jahr\n' +
+            'Sonderzahlung: 990 € · Überführungskosten: 1.090 € · Zulassung: 150 €\n' +
+            'Mehrkilometer: 11,9 ct/km · Minderkilometer: 6,2 ct/km (Obergrenze 7.500 km)\n' +
+            'Toleranzgrenze: 2.500 km · Wartung & Verschleiß inklusive im Servicepaket.';
+        });
+
+        document.getElementById('parseTextBtn').addEventListener('click', () => {
+          const raw = document.getElementById('pasteOfferTextarea').value.trim();
+          if (!raw) return;
+          const { offer, marks } = parseLeasingText(raw);
+          closeModal('importModal');
+          openReviewModal({
+            mode: 'add',
+            offerIndex: null,
+            offer,
+            rawText: raw,
+            marks,
+            methodLabel: 'Text-Parser (lokal)'
+          });
+        });
+
+        document.getElementById('aiFromTextBtn').addEventListener('click', () => {
+          const raw = document.getElementById('pasteOfferTextarea').value.trim();
+          if (!raw) return;
+          requestAiExtraction(raw, 'import');
+        });
+
+        document.getElementById('startManualOfferBtn').addEventListener('click', () => {
+          closeModal('importModal');
+          openReviewModal({
+            mode: 'add',
+            offerIndex: null,
+            offer: createEmptyOffer(),
+            rawText: '',
+            marks: [],
+            methodLabel: 'Manuelle Erfassung'
+          });
+        });
+
+        // File Dropzone
+        const dz = document.getElementById('fileDropzone');
+        const fi = document.getElementById('fileInput');
+        dz.addEventListener('click', () => fi.click());
+        dz.addEventListener('keydown', (e) => {
+          if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); fi.click(); }
+        });
+        dz.addEventListener('dragover', (e) => { e.preventDefault(); dz.classList.add('dragover'); });
+        dz.addEventListener('dragleave', () => dz.classList.remove('dragover'));
+        dz.addEventListener('drop', (e) => {
+          e.preventDefault();
+          dz.classList.remove('dragover');
+          if (e.dataTransfer?.files?.[0]) handleUploadedFile(e.dataTransfer.files[0]);
+        });
+        fi.addEventListener('change', () => {
+          if (fi.files?.[0]) handleUploadedFile(fi.files[0]);
+          fi.value = '';
+        });
+
+        document.getElementById('switchToTextFallbackBtn').addEventListener('click', () => {
+          document.querySelector('[data-import-tab="text"]').click();
+        });
+
+        // What-If Sliders
+        document.getElementById('whatIfKmSlider').addEventListener('input', (e) => {
+          state.globals.erwarteteKmProJahr = parseInt(e.target.value, 10) || 0;
+          state.globals.kmFaktor = 1;
+          saveState();
+          renderAll();
+        });
+
+        document.querySelectorAll('[data-km-factor]').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            state.globals.kmFaktor = parseFloat(btn.getAttribute('data-km-factor'));
+            saveState();
+            renderAll();
+          });
+        });
+
+        document.getElementById('whatIfHorizonSlider').addEventListener('input', (e) => {
+          let v = parseInt(e.target.value, 10) || 0;
+          if (v > 0 && v < 12) v = 12;
+          state.globals.horizonOverride = v;
+          saveState();
+          renderAll();
+        });
+
+        document.getElementById('whatIfInsSlider').addEventListener('input', (e) => {
+          state.globals.vollkaskoProJahr = parseInt(e.target.value, 10) || 0;
+          saveState();
+          renderAll();
+        });
+
+        document.querySelectorAll('[data-wear]').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            state.globals.minderwertSzenario = btn.getAttribute('data-wear');
+            saveState();
+            renderAll();
+          });
+        });
+
+        // Print & Export
+        document.getElementById('printBtn').addEventListener('click', () => window.print());
+        document.getElementById('exportCsvBtn').addEventListener('click', exportCSV);
+        document.getElementById('exportJsonBtn').addEventListener('click', exportJSON);
+
+        // Settings & API Key
+        document.getElementById('toggleApiKeyVisBtn').addEventListener('click', () => {
+          const inp = document.getElementById('apiKeyInput');
+          const isPwd = inp.type === 'password';
+          inp.type = isPwd ? 'text' : 'password';
+          document.getElementById('toggleApiKeyVisBtn').textContent = isPwd ? 'Verbergen' : 'Anzeigen';
+        });
+
+        document.getElementById('saveApiKeyBtn').addEventListener('click', () => {
+          const val = document.getElementById('apiKeyInput').value.trim();
+          try { localStorage.setItem(STORAGE_APIKEY_KEY, val); } catch (_) {}
+          closeModal('settingsModal');
+        });
+
+        document.getElementById('clearApiKeyBtn').addEventListener('click', () => {
+          document.getElementById('apiKeyInput').value = '';
+          try { localStorage.removeItem(STORAGE_APIKEY_KEY); } catch (_) {}
+        });
+
+        document.getElementById('confirmAiSendBtn').addEventListener('click', executeAiExtraction);
+
+        document.getElementById('importJsonInput').addEventListener('change', async (e) => {
+          const file = e.target.files?.[0];
+          if (!file) return;
+          try {
+            const parsed = JSON.parse(await file.text());
+            if (Array.isArray(parsed.offers)) {
+              state.offers = parsed.offers.slice(0, MAX_OFFERS);
+              if (parsed.globals) state.globals = { ...defaultGlobals(), ...parsed.globals };
+              saveState();
+              closeModal('settingsModal');
+              renderAll();
+            }
+          } catch (_) {}
+          e.target.value = '';
+        });
+
+        document.getElementById('resetAllDataBtn').addEventListener('click', () => {
+          state.offers = [];
+          state.globals = defaultGlobals();
+          saveState();
+          closeModal('settingsModal');
+          renderAll();
+        });
+      }
+
+      /* ======================================================================
+         18. BOOTSTRAP
+         ====================================================================== */
+      applyTheme();
+      initPWA();
+      wireEvents();
+      renderAll();
+    })();
+  </script>
+</body>
+</html>
